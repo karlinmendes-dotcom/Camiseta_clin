@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { 
+import { Link, useNavigate, useLocation } from 'react-router-dom';import {
   ShoppingCartIcon, 
   UserIcon, 
   Bars3Icon, 
@@ -8,6 +7,7 @@ import {
   MagnifyingGlassIcon,
   ArrowRightIcon,
 } from '@heroicons/react/24/outline';
+import { Shirt } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -49,7 +49,7 @@ const Navbar = () => {
     <>
       {/* 1. Announcement Ticker — CUSTOMIZE: replace with your own message */}
       <div className="bg-zinc-900 text-zinc-400 text-[10px] font-mono uppercase tracking-widest py-2 px-4 text-center relative z-50 border-b border-zinc-800">
-        <span className="animate-pulse text-white">●</span> Welcome — customize this announcement
+        <span className="animate-pulse text-white">●</span> Modo demonstração — acesso liberado a todo o site
       </div>
 
       {/* 2. Main Navbar */}
@@ -72,7 +72,7 @@ const Navbar = () => {
                     <MagnifyingGlassIcon className="h-4 w-4 text-zinc-500 absolute left-0 group-focus-within:text-white transition-colors" />
                     <input
                       type="text"
-                      placeholder="SEARCH"
+                      placeholder="BUSCAR"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="bg-transparent border-b border-transparent focus:border-white py-1 pl-6 w-24 focus:w-48 transition-all duration-300 text-xs font-bold text-white placeholder-zinc-600 focus:outline-none uppercase tracking-wider"
@@ -85,18 +85,18 @@ const Navbar = () => {
             {/* --- Center: LOGO --- */}
             <div className="flex-shrink-0 flex justify-center">
               <Link to="/" className="group flex items-center gap-3">
-                {/* Visual Mark — CUSTOMIZE: brand logo mark */}
+                {/* Visual Mark — CUSTOMIZE: brand logo mark (t-shirt icon) */}
                 <div className="w-10 h-10 bg-white flex items-center justify-center group-hover:rotate-180 transition-transform duration-500 ease-out">
-                  <span className="font-black text-black text-xl leading-none">A</span>
+                  <Shirt className="w-5 h-5 text-black" strokeWidth={2.5} />
                 </div>
                 
                 {/* Text Mark — CUSTOMIZE: brand wordmark */}
                 <div className="flex flex-col items-start">
                   <h1 className="text-xl font-black tracking-tighter text-white leading-none">
-                    YOUR<span className="text-zinc-600">STORE</span>
+                    SUA<span className="text-zinc-600">LOJA</span>
                   </h1>
                   <span className="text-[8px] font-mono text-zinc-500 tracking-[0.2em] uppercase hidden sm:block">
-                    Base Template
+                    Camisas Personalizadas
                   </span>
                 </div>
               </Link>
@@ -107,13 +107,16 @@ const Navbar = () => {
               
               {/* Desktop Links */}
               <div className="hidden lg:flex items-center gap-8">
-                {['/products', '/about'].map((path) => (
+                {[
+                  { path: '/products', label: 'Produtos' },
+                  { path: '/about', label: 'Sobre' },
+                ].map(({ path, label }) => (
                   <Link 
                     key={path}
                     to={path} 
                     className={`text-xs font-bold uppercase tracking-widest hover:text-white transition-colors ${isActiveRoute(path) ? 'text-white border-b border-white' : 'text-zinc-500'}`}
                   >
-                    {path.replace('/', '')}
+                    {label}
                   </Link>
                 ))}
 
@@ -122,7 +125,7 @@ const Navbar = () => {
                   to="/contact" 
                   className="bg-white text-black px-5 py-2 text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 transition-colors"
                 >
-                  Contact Us
+                  Fale Conosco
                 </Link>
               </div>
 
@@ -133,11 +136,11 @@ const Navbar = () => {
                 {user ? (
                   <button className="flex items-center gap-2 text-xs font-bold text-white uppercase hover:text-zinc-300">
                     <UserIcon className="h-4 w-4" />
-                    <span>ACCOUNT</span>
+                    <span>CONTA</span>
                   </button>
                 ) : (
                   <Link to="/login" className="text-xs font-bold text-zinc-500 hover:text-white uppercase tracking-wider">
-                    LOGIN
+                    ENTRAR
                   </Link>
                 )}
 
@@ -146,16 +149,16 @@ const Navbar = () => {
                   <div className="absolute right-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                     <div className="bg-black border border-zinc-800 p-2 min-w-[200px] shadow-2xl">
                       <div className="px-3 py-2 border-b border-zinc-900 mb-2">
-                        <p className="text-[10px] text-zinc-500 uppercase">Signed in as</p>
+                        <p className="text-[10px] text-zinc-500 uppercase">Conectado como</p>
                         <p className="text-xs font-bold text-white truncate">{user.name}</p>
                       </div>
-                      <Link to="/profile" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Profile</Link>
-                      <Link to="/orders" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Orders</Link>
+                      <Link to="/profile" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Perfil</Link>
+                      <Link to="/orders" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Pedidos</Link>
                       {user.role === 'admin' && (
-                        <Link to="/admin/dashboard" className="block px-3 py-2 text-xs font-mono text-red-400 hover:text-white hover:bg-zinc-900 uppercase">Admin Dashboard</Link>
+                        <Link to="/admin/dashboard" className="block px-3 py-2 text-xs font-mono text-red-400 hover:text-white hover:bg-zinc-900 uppercase">Painel Admin</Link>
                       )}
                       <button onClick={handleLogout} className="w-full text-left px-3 py-2 text-xs font-mono text-zinc-500 hover:text-white hover:bg-zinc-900 uppercase mt-2 border-t border-zinc-900">
-                        Log Out
+                        Sair
                       </button>
                     </div>
                   </div>
@@ -164,9 +167,8 @@ const Navbar = () => {
 
               {/* Cart */}
               <Link to="/cart" className="flex items-center gap-2 group">
-                <span className="text-xs font-bold text-white group-hover:text-zinc-300 hidden sm:block uppercase tracking-wider">
-                  Cart
-                </span>
+                <span className="text-xs font-bold text-white group-hover:text-zinc-300 hidden sm:block uppercase tracking-wider">                    Carrinho
+                  </span>
                 <div className="relative">
                   <ShoppingCartIcon className="h-5 w-5 text-white group-hover:text-zinc-300 transition-colors" />
                   <span className="absolute -top-2 -right-2 bg-white text-black text-[9px] font-black h-4 w-4 flex items-center justify-center rounded-none">
@@ -201,7 +203,7 @@ const Navbar = () => {
               <form onSubmit={handleSearch} className="relative">
                 <input
                   type="text"
-                  placeholder="SEARCH PRODUCTS..."
+                  placeholder="BUSCAR PRODUTOS..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full bg-zinc-900/50 border border-zinc-800 p-4 text-lg font-black text-white placeholder-zinc-600 focus:outline-none uppercase"
@@ -215,10 +217,10 @@ const Navbar = () => {
             {/* Links */}
             <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-6">
               {[
-                { to: "/", label: "Index", sub: "Start Here" },
-                { to: "/products", label: "Shop", sub: "Browse Catalog" },
-                { to: "/about", label: "Studio", sub: "Our Philosophy" },
-                { to: "/contact", label: "Contact", sub: "Get Help" },
+                { to: "/", label: "Início", sub: "Comece Aqui" },
+                { to: "/products", label: "Loja", sub: "Ver Catálogo" },
+                { to: "/about", label: "Sobre", sub: "Nossa Filosofia" },
+                { to: "/contact", label: "Contato", sub: "Precisa de Ajuda" },
               ].filter(Boolean).map((item, i) => (
                 <Link
                   key={item.to}
@@ -244,7 +246,7 @@ const Navbar = () => {
               {user ? (
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-[10px] font-mono text-zinc-500 uppercase mb-1">Currently logged in as</p>
+                      <p className="text-[10px] font-mono text-zinc-500 uppercase mb-1">Conectado como</p>
                       <p className="text-lg font-bold text-white">{user.name}</p>
                     </div>
                     <div className="flex gap-2 items-center">
@@ -256,7 +258,7 @@ const Navbar = () => {
                       </Link>
                       {user && user.role === 'admin' && (
                         <Link to="/admin/dashboard" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 bg-zinc-900 text-sm text-red-500 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
-                          Dashboard
+                          Painel
                         </Link>
                       )}
                       <button onClick={handleLogout} className="p-3 bg-zinc-900 text-red-500 hover:bg-red-500 hover:text-white transition-colors">
@@ -267,10 +269,10 @@ const Navbar = () => {
                 ) : (
                 <div className="grid grid-cols-2 gap-4">
                   <Link to="/login" onClick={() => setIsMenuOpen(false)} className="py-4 text-center border border-zinc-800 text-white font-bold uppercase text-sm hover:bg-white hover:text-black transition-colors">
-                    Login
+                    Entrar
                   </Link>
                   <Link to="/register" onClick={() => setIsMenuOpen(false)} className="py-4 text-center bg-white text-black font-bold uppercase text-sm hover:bg-zinc-200 transition-colors">
-                    Register
+                    Cadastrar
                   </Link>
                 </div>
               )}

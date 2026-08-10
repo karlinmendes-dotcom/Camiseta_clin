@@ -47,6 +47,17 @@ npm run preview    # Preview the production build
 - **Convex**: deploy the backend separately with `npx convex deploy` (from `frontend/`),
   then run `seed:createInitialAdmin` on first use.
 
+## Demo mode (open access)
+
+This is a **demo / portfolio site**: every area is accessible to anyone, without
+logging in. When there is no session, protected functions fall back to a shared
+demo user (admin role), so browsing, cart, checkout, orders, profile and the
+admin console all work for visitors. Creating an account is optional — login
+and registration remain available for those who want their own profile.
+
+> To lock the site down later, remove the demo fallback in
+> `frontend/convex/session.ts` (`requireUser`) and restore the throw.
+
 ## First-time setup (admin account)
 
 There are no hardcoded default credentials. After starting Convex:

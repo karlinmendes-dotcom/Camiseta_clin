@@ -24,30 +24,30 @@ const itemVariants = {
 const samplePosts = [
   {
     id: 1,
-    category: "General",
-    title: "Post 01 — Getting Started",
+    category: "Geral",
+    title: "Post 01 — Começando",
     date: "Jan 01, 2026",
-    readTime: "4 min read",
-    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
-    image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop"
+    readTime: "4 min de leitura",
+    excerpt: "Um post de exemplo. Substitua este conteúdo pelos seus próprios textos, histórias ou avisos.",
+    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: 2,
-    category: "General",
-    title: "Post 02 — A Placeholder Story",
+    category: "Geral",
+    title: "Post 02 — Uma História de Exemplo",
     date: "Dec 14, 2025",
-    readTime: "6 min read",
-    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop"
+    readTime: "6 min de leitura",
+    excerpt: "Um post de exemplo. Substitua este conteúdo pelos seus próprios textos, histórias ou avisos.",
+    image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: 3,
-    category: "General",
-    title: "Post 03 — What Comes Next",
+    category: "Geral",
+    title: "Post 03 — O Que Vem a Seguir",
     date: "Oct 28, 2025",
-    readTime: "3 min read",
-    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
+    readTime: "3 min de leitura",
+    excerpt: "Um post de exemplo. Substitua este conteúdo pelos seus próprios textos, histórias ou avisos.",
+    image: "https://images.unsplash.com/photo-1571945153237-4929e783af4a?q=80&w=2070&auto=format&fit=crop"
   },
 ];
 
@@ -75,16 +75,16 @@ const Journal = () => {
             <div className="max-w-3xl">
               <motion.div variants={itemVariants} className="flex items-center gap-2 mb-6 text-zinc-500">
                 <BookOpen className="w-5 h-5" />
-                <span className="text-xs font-bold tracking-[0.2em] uppercase">The Journal</span>
+                <span className="text-xs font-bold tracking-[0.2em] uppercase">O Blog</span>
               </motion.div>
               
               <motion.h1 variants={itemVariants} className="text-5xl md:text-8xl font-black tracking-tighter text-white mb-6">
-                NOTES & <br/> 
-                <span className="text-zinc-500">UPDATES</span>
+                NOTAS & <br/> 
+                <span className="text-zinc-500">NOVIDADES</span>
               </motion.h1>
               
               <motion.p variants={itemVariants} className="text-lg text-zinc-400 max-w-xl leading-relaxed">
-                A collection of essays, news, and visual stories about the product, the process, and the people behind it.
+                Uma coleção de artigos, notícias e histórias visuais sobre o produto, o processo e as pessoas por trás dele.
               </motion.p>
             </div>
           </motion.div>

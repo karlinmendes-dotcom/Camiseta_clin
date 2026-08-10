@@ -79,9 +79,9 @@ const ProductGrid = ({ products, loading, viewMode = 'grid' }) => {
         <div className="w-20 h-20 bg-zinc-800/50 rounded-full flex items-center justify-center mb-6">
           <PackageSearch className="w-10 h-10 text-gray-500" />
         </div>
-        <h3 className="text-xl font-bold text-white mb-2">No products found</h3>
+        <h3 className="text-xl font-bold text-white mb-2">Nenhum produto encontrado</h3>
         <p className="text-gray-400 max-w-md">
-          We couldn't find what you're looking for. Try adjusting your filters or search query.
+          Não encontramos o que você procura. Tente ajustar os filtros ou a busca.
         </p>
       </motion.div>
     );

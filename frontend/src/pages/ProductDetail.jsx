@@ -62,18 +62,16 @@ const ProductDetail = () => {
   if (!product) {
     return (
       <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white">
-        <h2 className="text-3xl font-bold mb-4">Product Not Found</h2>
+        <h2 className="text-3xl font-bold mb-4">Produto Não Encontrado</h2>
         <Link to="/products" className="text-purple-400 hover:underline">
-          Return to Catalog
+          Voltar ao Catálogo
         </Link>
       </div>
     );
   }
 
   const images =
-    product.images && product.images.length > 0
-      ? product.images
-      : [product.image, product.image, product.image];
+    product.images && product.images.length > 0 ? product.images : [product.image];
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white pb-16 sm:pb-20">
@@ -97,28 +95,30 @@ const ProductDetail = () => {
               </AnimatePresence>
             </div>
 
-            <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
-              {images.map((img, index) => (
-                <button
-                  key={index}
-                  onClick={() => setSelectedImageIndex(index)}
-                  className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
-                    selectedImageIndex === index
-                      ? "border-purple-500 opacity-100 ring-2 ring-purple-500/20"
-                      : "border-transparent opacity-60 hover:opacity-100"
-                  }`}
-                >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
+            {images.length > 1 && (
+              <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
+                {images.map((img, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedImageIndex(index)}
+                    className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
+                      selectedImageIndex === index
+                        ? "border-purple-500 opacity-100 ring-2 ring-purple-500/20"
+                        : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* --- RIGHT: PRODUCT INFO --- */}
           <div className="flex flex-col mt-6 lg:mt-0">
             <div className="mb-2">
               <span className="text-purple-400 font-bold tracking-widest text-xs uppercase">
-                New Arrival
+                Novidade
               </span>
             </div>
 
@@ -135,7 +135,7 @@ const ProductDetail = () => {
                     : "border-red-900 text-red-400 bg-red-900/10"
                 }`}
               >
-                {product.stock > 0 ? "In Stock" : "Out of Stock"}
+                {product.stock > 0 ? "Em Estoque" : "Esgotado"}
               </span>
             </div>
 
@@ -161,10 +161,10 @@ const ProductDetail = () => {
               <div className="mb-8">
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
-                    Select Size
+                    Escolha o Tamanho
                   </span>
                   <Link to="/size-guide" className="text-xs text-purple-400 underline hover:text-purple-300">
-                    Size Guide
+                    Guia de Tamanhos
                   </Link>
                 </div>
                 <div className="flex flex-wrap gap-2.5 sm:gap-3">
@@ -213,7 +213,7 @@ const ProductDetail = () => {
                 className="flex-1 cursor-pointer bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-base sm:text-lg py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl shadow-lg shadow-purple-900/30 flex items-center justify-center gap-2.5 sm:gap-3 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-purple-900/50 transition-shadow"
               >
                 <ShoppingBagIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                {product.stock ? "Add to Cart" : "Out of Stock"}
+                {product.stock ? "Adicionar ao Carrinho" : "Esgotado"}
               </motion.button>
 
               <motion.button
@@ -223,7 +223,7 @@ const ProductDetail = () => {
                 disabled={!product.stock || (product.sizes && product.sizes.length > 0 && !size)}
                 className="bg-white cursor-pointer text-black font-bold text-base sm:text-lg py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl shadow-lg shadow-black/20 flex items-center justify-center gap-2.5 sm:gap-3 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-black/30 transition-shadow"
               >
-                Buy Now
+                Comprar Agora
               </motion.button>
             </div>
 
@@ -233,10 +233,10 @@ const ProductDetail = () => {
                 <TruckIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 shrink-0" />
                 <div>
                   <h4 className="font-bold text-xs sm:text-sm text-white mb-1">
-                    Free Shipping
+                    Frete Grátis
                   </h4>
                   <p className="text-xs text-gray-500">
-                    On qualifying orders
+                    Em pedidos qualificados
                   </p>
                 </div>
               </div>
@@ -244,10 +244,10 @@ const ProductDetail = () => {
                 <ShieldCheckIcon className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400 shrink-0" />
                 <div>
                   <h4 className="font-bold text-xs sm:text-sm text-white mb-1">
-                    Secure Payment
+                    Pagamento Seguro
                   </h4>
                   <p className="text-xs text-gray-500">
-                    100% protected checkout
+                    Checkout 100% protegido
                   </p>
                 </div>
               </div>
@@ -258,7 +258,7 @@ const ProductDetail = () => {
         {/* --- RELATED PRODUCTS SECTION --- */}
         <div className="mt-20 sm:mt-24 lg:mt-32 border-t border-white/10 pt-12 sm:pt-16 lg:pt-20">
           <h2 className="text-2xl sm:text-3xl font-bold mb-8 sm:mb-10 text-center">
-            You May Also Like
+            Você Também Pode Gostar
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {relatedProducts

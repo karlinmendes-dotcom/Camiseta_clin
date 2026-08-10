@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------
 
 /** Display name used in fallback UI contexts. */
-export const SITE_NAME = 'Your Store'
+export const SITE_NAME = 'Sua Loja'
 
 /** Currency symbol rendered next to prices. */
 export const CURRENCY = '$'
@@ -15,3 +15,14 @@ export const TAX_RATE = 0.08
 
 /** Free shipping threshold amount (set to null to hide the message). */
 export const FREE_SHIPPING_THRESHOLD = null
+
+/**
+ * Shared demo user — the site runs in demo / portfolio mode, so anyone can
+ * access every part of it (cart, checkout, orders, admin) without logging in.
+ */
+export const DEMO_USER = {
+  _id: 'demo',
+  name: 'Visitante',
+  email: 'visitante@demo.local',
+  role: 'admin',
+}

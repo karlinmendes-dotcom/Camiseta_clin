@@ -11,12 +11,10 @@ import {
   Lock
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
 import { CURRENCY, TAX_RATE } from '../config/constants';
 
 const Cart = () => {
   const { items, updateCartItem, removeFromCart, getCartTotal, clearCart } = useCart();
-  const { user } = useAuth();
 
   const subtotal = getCartTotal();
   const tax = subtotal * TAX_RATE;
@@ -35,16 +33,16 @@ const Cart = () => {
             <ShoppingBag className="h-6 w-6 text-zinc-500" />
           </div>
           <h2 className="text-4xl font-black uppercase tracking-tighter mb-2">
-            Bag Empty
+            Carrinho Vazio
           </h2>
           <p className="text-zinc-500 font-mono text-xs mb-10 uppercase tracking-wide">
-            Inventory Status: 0 Items
+            Status do Inventário: 0 Itens
           </p>
           <Link
             to="/products"
             className="block w-full bg-white text-black font-bold uppercase tracking-widest py-4 hover:bg-zinc-200 transition-colors"
           >
-            Browse Collection
+            Ver Coleção
           </Link>
         </motion.div>
       </div>
@@ -58,20 +56,20 @@ const Cart = () => {
         <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-end gap-4">
           <div>
             <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-2">
-              /// Checkout Process
+              /// Processo de Compra
             </p>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none text-white">
-              Shopping
-              <br />Bag
+              Carrinho
+              <br />de Compras
             </h1>
           </div>
           <div className="text-right">
-            <p className="text-xl font-bold text-white">{items.length} Items</p>
+            <p className="text-xl font-bold text-white">{items.length} Itens</p>
             <button
               onClick={clearCart}
               className="text-xs cursor-pointer font-mono text-red-500 hover:text-red-400 uppercase tracking-wider mt-2 underline decoration-1 underline-offset-4"
             >
-              Clear All
+              Limpar Tudo
             </button>
           </div>
         </div>
@@ -83,9 +81,9 @@ const Cart = () => {
           {/* --- LEFT: CART ITEMS (Span 8) --- */}
           <div className="lg:col-span-8">
             <div className="hidden md:grid grid-cols-12 gap-4 border-b border-white/10 pb-4 mb-4 text-[10px] font-mono uppercase text-zinc-500 tracking-widest">
-              <div className="col-span-6">Product Details</div>
-              <div className="col-span-2 text-center">Quantity</div>
-              <div className="col-span-2 text-right">Price</div>
+              <div className="col-span-6">Detalhes do Produto</div>
+              <div className="col-span-2 text-center">Quantidade</div>
+              <div className="col-span-2 text-right">Preço</div>
               <div className="col-span-2 text-right">Total</div>
             </div>
 
@@ -119,14 +117,14 @@ const Cart = () => {
                             Ref: {item.product._id.slice(-6)}
                           </p>
                           <div className="mt-2 inline-block px-2 py-1 border border-zinc-800 text-[10px] font-bold uppercase text-zinc-300">
-                            Size: {item.size}
+                            Tamanho: {item.size}
                           </div>
                         </div>
                         <button
                           onClick={() => removeFromCart(item.product._id, item.size)}
                           className="text-[10px] cursor-pointer font-bold uppercase text-zinc-500 hover:text-white text-left flex items-center gap-1"
                         >
-                          <X className="w-3 h-3" /> Remove
+                          <X className="w-3 h-3" /> Remover
                         </button>
                       </div>
                     </div>
@@ -169,7 +167,7 @@ const Cart = () => {
 
             <div className="mt-12">
               <Link to="/products" className="text-xs font-bold uppercase tracking-widest hover:text-zinc-400 transition-colors flex items-center gap-2">
-                <ArrowRight className="w-4 h-4 rotate-180" /> Continue Shopping
+                <ArrowRight className="w-4 h-4 rotate-180" /> Continuar Comprando
               </Link>
             </div>
           </div>
@@ -177,7 +175,7 @@ const Cart = () => {
           {/* --- RIGHT: SUMMARY (Span 4) --- */}
           <div className="lg:col-span-4">
             <div className="sticky top-24 border border-white/10 bg-zinc-950 p-8">
-              <h2 className="text-2xl font-black uppercase mb-8">Summary</h2>
+              <h2 className="text-2xl font-black uppercase mb-8">Resumo</h2>
 
               <div className="space-y-4 border-b border-white/10 pb-8 mb-8">
                 <div className="flex justify-between items-center text-sm uppercase tracking-wide">
@@ -185,11 +183,11 @@ const Cart = () => {
                   <span className="font-mono">{CURRENCY}{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm uppercase tracking-wide">
-                  <span className="text-zinc-500">Shipping</span>
-                  <span className="font-mono">Calculated at next step</span>
+                  <span className="text-zinc-500">Entrega</span>
+                  <span className="font-mono">Calculada na próxima etapa</span>
                 </div>
                 <div className="flex justify-between items-center text-sm uppercase tracking-wide">
-                  <span className="text-zinc-500">Tax ({(TAX_RATE * 100).toFixed(0)}%)</span>
+                  <span className="text-zinc-500">Imposto ({(TAX_RATE * 100).toFixed(0)}%)</span>
                   <span className="font-mono">{CURRENCY}{tax.toFixed(2)}</span>
                 </div>
               </div>
@@ -199,26 +197,12 @@ const Cart = () => {
                 <span className="text-3xl font-mono font-bold">{CURRENCY}{total.toFixed(2)}</span>
               </div>
 
-              {user ? (
-                <Link
-                  to="/checkout"
-                  className="group w-full bg-white text-black py-5 flex items-center justify-center gap-3 text-sm font-black uppercase tracking-widest hover:bg-zinc-200 transition-all"
-                >
-                  Secure Checkout <Lock className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                </Link>
-              ) : (
-                <div className="space-y-4">
-                  <Link
-                    to="/login"
-                    className="w-full block text-center border border-white text-white py-4 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors"
-                  >
-                    Login to Checkout
-                  </Link>
-                  <p className="text-[10px] text-center text-zinc-500 uppercase tracking-wide">
-                    Guest checkout not available for high-value items.
-                  </p>
-                </div>
-              )}
+              <Link
+                to="/checkout"
+                className="group w-full bg-white text-black py-5 flex items-center justify-center gap-3 text-sm font-black uppercase tracking-widest hover:bg-zinc-200 transition-all"
+              >
+                Finalizar Compra <Lock className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              </Link>
 
               <div className="mt-8 flex justify-center gap-6 text-zinc-600">
                 <ShieldCheck className="w-5 h-5" />

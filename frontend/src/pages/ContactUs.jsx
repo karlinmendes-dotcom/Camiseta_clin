@@ -24,7 +24,7 @@ const ContactUs = () => {
 
     // Simulate API call
     setTimeout(() => {
-      toast.success("Message sent successfully!");
+      toast.success("Mensagem enviada com sucesso!");
       setFormData({ name: "", email: "", message: "" });
       setLoading(false);
     }, 1500);
@@ -46,10 +46,10 @@ const ContactUs = () => {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-4 text-white">
-              GET IN TOUCH
+              FALE CONOSCO
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              Questions, feedback, or just want to say hi? We're here.
+              Dúvidas, sugestões ou só quer dizer oi? Estamos aqui.
             </p>
           </motion.div>
         </div>
@@ -68,11 +68,11 @@ const ContactUs = () => {
           >
             <div>
               <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                Contact Information
+                Informações de Contato
               </h2>
               <p className="text-zinc-400 leading-relaxed mb-8">
-                Our support team is available Monday through Friday, 9am to 6pm.
-                We aim to respond to all inquiries within 24 hours.
+                Nossa equipe de suporte atende de segunda a sexta, das 9h às 18h.
+                Respondemos todas as dúvidas em até 24 horas.
               </p>
 
               <div className="space-y-6">
@@ -82,8 +82,8 @@ const ContactUs = () => {
                     <MapPin className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">Headquarters</h3>
-                    <p className="text-zinc-500 text-sm mt-1">Your Headquarters</p>
+                    <h3 className="font-bold text-white">Sede</h3>
+                    <p className="text-zinc-500 text-sm mt-1">Sua Sede</p>
                   </div>
                 </div>
 
@@ -92,7 +92,7 @@ const ContactUs = () => {
                     <Phone className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">Phone</h3>
+                    <h3 className="font-bold text-white">Telefone</h3>
                     <p className="text-zinc-500 text-sm mt-1">+00 0000 000000</p>
                   </div>
                 </div>
@@ -102,8 +102,8 @@ const ContactUs = () => {
                     <Mail className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">Email</h3>
-                    <p className="text-zinc-500 text-sm mt-1">hello@example.com</p>
+                    <h3 className="font-bold text-white">E-mail</h3>
+                    <p className="text-zinc-500 text-sm mt-1">contato@exemplo.com</p>
                   </div>
                 </div>
               </div>
@@ -126,12 +126,12 @@ const ContactUs = () => {
             
             <div className="flex items-center gap-3 mb-8">
               <MessageSquare className="w-6 h-6 text-white" />
-              <h2 className="text-2xl font-bold text-white">Send a Message</h2>
+              <h2 className="text-2xl font-bold text-white">Enviar Mensagem</h2>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
               <div>
-                <label htmlFor="name" className={labelClasses}>Full Name</label>
+                <label htmlFor="name" className={labelClasses}>Nome Completo</label>
                 <input
                   id="name"
                   name="name"
@@ -140,12 +140,12 @@ const ContactUs = () => {
                   value={formData.name}
                   onChange={handleChange}
                   className={inputClasses}
-                  placeholder="Your Name"
+                  placeholder="Seu Nome"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className={labelClasses}>Email Address</label>
+                <label htmlFor="email" className={labelClasses}>E-mail</label>
                 <input
                   id="email"
                   name="email"
@@ -154,12 +154,12 @@ const ContactUs = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className={inputClasses}
-                  placeholder="you@example.com"
+                  placeholder="voce@exemplo.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className={labelClasses}>Message</label>
+                <label htmlFor="message" className={labelClasses}>Mensagem</label>
                 <textarea
                   id="message"
                   name="message"
@@ -168,7 +168,7 @@ const ContactUs = () => {
                   value={formData.message}
                   onChange={handleChange}
                   className={`${inputClasses} resize-none`}
-                  placeholder="How can we help you today?"
+                  placeholder="Como podemos ajudar?"
                 />
               </div>
 
@@ -178,10 +178,10 @@ const ContactUs = () => {
                 className="w-full bg-white text-black font-bold py-4 rounded-lg hover:bg-zinc-200 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-white/10 disabled:opacity-50 disabled:cursor-not-allowed group"
               >
                 {loading ? (
-                  <span className="animate-pulse">Sending...</span>
+                  <span className="animate-pulse">Enviando...</span>
                 ) : (
                   <>
-                    Send Message 
+                    Enviar Mensagem 
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}

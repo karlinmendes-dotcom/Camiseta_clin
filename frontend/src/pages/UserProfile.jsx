@@ -27,7 +27,7 @@ const UserProfile = () => {
     zipCode: user?.zipCode || '',
   });
 
-  const profile = useQuery(api.users.me, token ? { token } : 'skip');
+  const profile = useQuery(api.users.me, { token: token ?? '' });
   const updateProfile = useMutation(api.users.updateProfile);
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const UserProfile = () => {
     setLoading(true);
     try {
       const updated = await updateProfile({
-        token,
+        token: token ?? '',
         name: formData.name,
         phone: formData.phone,
         address: formData.address,
@@ -65,11 +65,11 @@ const UserProfile = () => {
       updateUser(updated);
       setFormData(updated);
 
-      toast.success("Profile updated successfully", {
+      toast.success("Perfil atualizado com sucesso", {
         style: { background: "#fff", color: "#000" },
       });
     } catch (error) {
-      toast.error("Could not update profile");
+      toast.error("Não foi possível atualizar o perfil");
     } finally {
       setLoading(false);
     }
@@ -101,7 +101,7 @@ const UserProfile = () => {
             transition-all duration-300 placeholder-zinc-700
             ${readOnly ? 'opacity-60 cursor-not-allowed' : ''}
           `}
-          placeholder="Not set"
+          placeholder="Não definido"
         />
         <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600 group-focus-within:text-white transition-colors">
           <Icon size={18} />
@@ -143,15 +143,15 @@ const UserProfile = () => {
                   </div>
                 </div>
 
-                <h2 className="text-2xl font-bold text-white mb-1">{formData.name || 'Anonymous'}</h2>
+                <h2 className="text-2xl font-bold text-white mb-1">{formData.name || 'Anônimo'}</h2>
                 <p className="text-zinc-500 text-sm mb-6">{formData.email}</p>
 
                 <div className="flex justify-center gap-3 mb-8">
                   <span className="px-3 py-1 rounded-full bg-zinc-800/50 border border-zinc-700 text-xs font-medium text-zinc-300">
-                    {user?.role || 'Member'}
+                    {user?.role || 'Membro'}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-500">
-                    Active Status
+                    Status Ativo
                   </span>
                 </div>
               </div>
@@ -170,18 +170,18 @@ const UserProfile = () => {
                 className="bg-zinc-900/30 backdrop-blur-sm border border-zinc-800/50 rounded-3xl p-8 mb-8"
               >
                 <SectionTitle
-                  title="Personal Information"
-                  subtitle="Update your photo and personal details here."
+                  title="Informações Pessoais"
+                  subtitle="Atualize sua foto e dados pessoais aqui."
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <InputField
-                    label="Full Name"
+                    label="Nome Completo"
                     name="name"
                     value={formData.name}
                     icon={User}
                   />
                   <InputField
-                    label="Email Address"
+                    label="E-mail"
                     name="email"
                     value={formData.email}
                     icon={Mail}
@@ -189,7 +189,7 @@ const UserProfile = () => {
                   />
                   <div className="md:col-span-2">
                     <InputField
-                      label="Phone Number"
+                      label="Telefone"
                       name="phone"
                       value={formData.phone}
                       icon={Phone}
@@ -206,13 +206,13 @@ const UserProfile = () => {
                 className="bg-zinc-900/30 backdrop-blur-sm border border-zinc-800/50 rounded-3xl p-8 mb-8"
               >
                 <SectionTitle
-                  title="Shipping Address"
-                  subtitle="Used for calculating shipping and checkout."
+                  title="Endereço de Entrega"
+                  subtitle="Usado para calcular o frete e o checkout."
                 />
 
                 <div className="space-y-6">
                   <InputField
-                    label="Street Address"
+                    label="Endereço"
                     name="address"
                     value={formData.address}
                     icon={MapPin}
@@ -220,19 +220,19 @@ const UserProfile = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <InputField
-                      label="City"
+                      label="Cidade"
                       name="city"
                       value={formData.city}
                       icon={MapPin}
                     />
                     <InputField
-                      label="State / Region"
+                      label="Estado / Região"
                       name="state"
                       value={formData.state}
                       icon={MapPin}
                     />
                     <InputField
-                      label="ZIP Code"
+                      label="CEP"
                       name="zipCode"
                       value={formData.zipCode}
                       icon={MapPin}
@@ -248,7 +248,7 @@ const UserProfile = () => {
                   className="px-6 py-3 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
                   onClick={() => window.location.reload()}
                 >
-                  Cancel
+                  Cancelar
                 </button>
                 <button
                   type="submit"
@@ -266,7 +266,7 @@ const UserProfile = () => {
                   ) : (
                     <Save size={18} />
                   )}
-                  <span>{loading ? 'Saving...' : 'Save Changes'}</span>
+                  <span>{loading ? 'Salvando...' : 'Salvar Alterações'}</span>
                 </button>
               </div>
 

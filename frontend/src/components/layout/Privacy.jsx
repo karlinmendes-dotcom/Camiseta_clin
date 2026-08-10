@@ -7,27 +7,27 @@ const Privacy = () => {
   const policySections = [
     {
       icon: Database,
-      title: "Information We Collect",
-      content: "We collect only the minimum information necessary to process your orders efficiently. This includes your name, email, shipping address, and order history.",
-      tags: ["Name", "Email", "Shipping Info", "Order History"]
+      title: "Informações que Coletamos",
+      content: "Coletamos apenas as informações mínimas necessárias para processar seus pedidos com eficiência. Isso inclui seu nome, e-mail, endereço de entrega e histórico de pedidos.",
+      tags: ["Nome", "E-mail", "Dados de Entrega", "Histórico de Pedidos"]
     },
     {
       icon: Lock,
-      title: "Payment Security",
-      content: "We do not store your financial data. All payment transactions are processed securely through our encrypted third-party payment providers (Stripe/PayPal).",
-      tags: ["SSL Encrypted", "No Stored Cards", "PCI Compliant"]
+      title: "Segurança de Pagamento",
+      content: "Não armazenamos seus dados financeiros. Todas as transações de pagamento são processadas com segurança por provedores terceirizados criptografados.",
+      tags: ["Criptografia SSL", "Sem Cartões Salvos", "Conformidade PCI"]
     },
     {
       icon: Eye,
-      title: "How We Use Data",
-      content: "Your data is used strictly to fulfill orders, send shipping updates, and improve your shopping experience. We may use anonymized analytics to optimize site performance.",
-      tags: ["Order Fulfillment", "Updates", "Experience"]
+      title: "Como Usamos os Dados",
+      content: "Seus dados são usados estritamente para entregar pedidos, enviar atualizações de envio e melhorar sua experiência de compra. Podemos usar análises anonimizadas para otimizar o desempenho do site.",
+      tags: ["Entrega de Pedidos", "Atualizações", "Experiência"]
     },
     {
       icon: Users,
-      title: "Third Parties",
-      content: "We partner with trusted services for shipping and payments only. We adhere to strict data sharing agreements and never sell your personal data to advertisers.",
-      tags: ["Shipping Partners", "Payment Processors"]
+      title: "Terceiros",
+      content: "Fazemos parceria apenas com serviços confiáveis de entrega e pagamento. Seguimos acordos rígidos de compartilhamento de dados e nunca vendemos seus dados pessoais a anunciantes.",
+      tags: ["Parceiros de Entrega", "Processadores de Pagamento"]
     }
   ];
 
@@ -66,11 +66,11 @@ const Privacy = () => {
             </div>
             
             <div className="text-5xl md:text-7xl h-24 font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-zinc-500">
-              Privacy Policy
+              Política de Privacidade
             </div>
             
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Transparency is core to our brand. Here is a breakdown of how we handle, protect, and use your data.
+              Transparência é essencial para nossa marca. Veja como tratamos, protegemos e usamos seus dados.
             </p>
           </motion.div>
         </div>
@@ -81,10 +81,10 @@ const Privacy = () => {
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { label: "Data Encryption", value: "256-bit" },
-              { label: "Data Sharing", value: "Minimal" },
-              { label: "Tracking", value: "Opt-in" },
-              { label: "User Control", value: "100%" },
+              { label: "Criptografia de Dados", value: "256 bits" },
+              { label: "Compartilhamento", value: "Mínimo" },
+              { label: "Rastreamento", value: "Opcional" },
+              { label: "Controle do Usuário", value: "100%" },
             ].map((stat, i) => (
               <motion.div 
                 key={i}
@@ -154,9 +154,9 @@ const Privacy = () => {
           <div className="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800 flex items-start gap-4">
             <Globe className="w-6 h-6 text-zinc-500 shrink-0 mt-1" />
             <div>
-              <h3 className="text-lg font-bold text-white mb-2">Cookie Policy</h3>
+              <h3 className="text-lg font-bold text-white mb-2">Política de Cookies</h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                We use essential cookies to make our site work. With your consent, we may also use non-essential cookies to improve user experience. You can manage these settings in your browser at any time.
+                Usamos cookies essenciais para que nosso site funcione. Com seu consentimento, também podemos usar cookies não essenciais para melhorar a experiência do usuário. Você pode gerenciar essas configurações no seu navegador a qualquer momento.
               </p>
             </div>
           </div>

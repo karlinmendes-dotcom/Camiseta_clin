@@ -42,7 +42,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
                  </span>
                  {/* Optional Badge */}
                  <span className="px-1.5 py-0.5 border border-zinc-700 text-[10px] font-bold uppercase text-zinc-400">
-                    In Stock
+                    Em Estoque
                  </span>
               </div>
               <Link to={`/product/${product._id}`} className="block">
@@ -96,7 +96,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
              onClick={handleAddToCart}
              className="w-full py-3 text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors"
            >
-             Add to Cart <PlusIcon className="w-3 h-3" />
+             Adicionar ao Carrinho <PlusIcon className="w-3 h-3" />
            </button>
         </div>
 
@@ -121,7 +121,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
         
         <div className="flex justify-between items-end mt-1">
            <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-wider">
-              {product.category || 'Apparel'}
+              {product.category || 'Vestuário'}
            </p>
            
            {/* Mobile Add Button (Visible only on touch if needed, or keep unified) */}
@@ -129,7 +129,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
              onClick={handleAddToCart}
              className="lg:hidden text-[10px] font-bold uppercase border border-zinc-700 px-2 py-1 text-zinc-400"
            >
-             Add +
+             Adicionar +
            </button>
         </div>
       </div>

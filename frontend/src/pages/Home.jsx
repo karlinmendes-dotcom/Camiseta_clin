@@ -75,6 +75,12 @@ const Home = () => {
         >
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px]" />
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-zinc-800/25 blur-[140px]" />
+          {/* CUSTOMIZE: hero shirt visual — replace the photo with your own product shot */}
+          <img
+            src="https://images.unsplash.com/photo-1603344797033-f0f4f587ab60?q=80&w=1400&auto=format&fit=crop"
+            alt="Camisa personalizada"
+            className="absolute right-0 md:right-[3%] top-1/2 -translate-y-1/2 w-[70vw] md:w-[36vw] max-w-[520px] aspect-[4/5] object-cover opacity-70 grayscale-[35%] select-none pointer-events-none"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
         </motion.div>
 
@@ -87,13 +93,13 @@ const Home = () => {
           <div className="flex justify-between items-start border-b border-white/20 pb-6">
             <div className="flex flex-col">
               {/* CUSTOMIZE: replace with your catalog / collection label */}
-              <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Catalog</span>
-              <span className="font-bold text-white uppercase tracking-wider">New Season</span>
+              <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Catálogo</span>
+              <span className="font-bold text-white uppercase tracking-wider">Nova Temporada</span>
             </div>
             <div className="flex flex-col text-right">
               {/* CUSTOMIZE: replace with your location or remove */}
-              <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Location</span>
-              <span className="font-bold text-white uppercase tracking-wider">Your City</span>
+              <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Localização</span>
+              <span className="font-bold text-white uppercase tracking-wider">Sua Cidade</span>
             </div>
           </div>
 
@@ -102,10 +108,10 @@ const Home = () => {
             <div className="flex flex-col">
               {/* CUSTOMIZE: hero headlines — keep them as neutral placeholders */}
               <h1 className="text-[14vw] leading-[0.8] font-black tracking-tighter text-white mix-blend-difference">
-                YOUR
+                SUA
               </h1>
               <h1 className="text-[14vw] leading-[0.8] font-black tracking-tighter text-transparent stroke-text ml-10 md:ml-32">
-                STORY
+                HISTÓRIA
               </h1>
               <style>{`.stroke-text { -webkit-text-stroke: 2px white; }`}</style>
             </div>
@@ -114,15 +120,15 @@ const Home = () => {
             <div className="md:mb-8 flex flex-col items-start gap-6 max-w-sm">
               {/* CUSTOMIZE: hero tagline */}
               <p className="text-zinc-300 text-sm leading-relaxed font-mono border-l border-white/30 pl-4">
-                / 01 — A CLEAN FOUNDATION. <br />
-                STRUCTURE, QUALITY AND SERVICE. <br />
-                READY FOR YOUR BRAND.
+                / 01 — UMA BASE LIMPA. <br />
+                ESTRUTURA, QUALIDADE E ATENDIMENTO. <br />
+                PRONTA PARA SUA MARCA.
               </p>
               <Link
                 to="/products"
                 className="group flex items-center gap-4 bg-white text-black px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-zinc-200 transition-all"
               >
-                Browse Products
+                Ver Produtos
                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
               </Link>
             </div>
@@ -136,7 +142,7 @@ const Home = () => {
       </section>
 
       {/* --- MARQUEE DIVIDER --- */}
-      <Marquee text="QUALITY • SERVICE • DELIVERY • SUPPORT" />
+      <Marquee text="QUALIDADE • ATENDIMENTO • ENTREGA • SUPORTE" />
 
       {/* --- MANIFESTO GRID --- */}
       <section className="border-b border-white/10 bg-zinc-950">
@@ -148,8 +154,8 @@ const Home = () => {
               <span className="font-mono text-xs text-zinc-600">01</span>
             </div>
             <div>
-              <h3 className="text-2xl font-black uppercase mb-2">Delivery</h3>
-              <p className="text-zinc-500 text-sm max-w-xs">Tracked delivery options for every order.</p>
+              <h3 className="text-2xl font-black uppercase mb-2">Entrega</h3>
+              <p className="text-zinc-500 text-sm max-w-xs">Opções de entrega rastreada para cada pedido.</p>
             </div>
           </div>
 
@@ -159,8 +165,8 @@ const Home = () => {
               <span className="font-mono text-xs text-zinc-600">02</span>
             </div>
             <div>
-              <h3 className="text-2xl font-black uppercase mb-2">Quality</h3>
-              <p className="text-zinc-500 text-sm max-w-xs">Built on a solid foundation — quality you can rely on.</p>
+              <h3 className="text-2xl font-black uppercase mb-2">Qualidade</h3>
+              <p className="text-zinc-500 text-sm max-w-xs">Construída sobre uma base sólida — qualidade em que você confia.</p>
             </div>
           </div>
 
@@ -170,8 +176,8 @@ const Home = () => {
               <span className="font-mono text-xs text-zinc-600">03</span>
             </div>
             <div>
-              <h3 className="text-2xl font-black uppercase mb-2">Support</h3>
-              <p className="text-zinc-500 text-sm max-w-xs">We are here to help you at every step.</p>
+              <h3 className="text-2xl font-black uppercase mb-2">Suporte</h3>
+              <p className="text-zinc-500 text-sm max-w-xs">Estamos aqui para ajudar em cada etapa.</p>
             </div>
           </div>
         </div>
@@ -182,15 +188,15 @@ const Home = () => {
         <div className="max-w-[1800px] mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-zinc-900 pb-8">
             <div>
-              <span className="font-mono text-xs text-purple-500 uppercase tracking-widest block mb-2">/// New Arrivals</span>
+              <span className="font-mono text-xs text-purple-500 uppercase tracking-widest block mb-2">/// Novidades</span>
               <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-white uppercase">
-                Latest
+                Últimos
                 <br />
-                Arrivals
+                Lançamentos
               </h2>
             </div>
             <Link to="/products" className="hidden md:flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-zinc-400 transition-colors">
-              View All <ArrowRightIcon className="w-4 h-4" />
+              Ver Tudo <ArrowRightIcon className="w-4 h-4" />
             </Link>
           </div>
 
@@ -200,7 +206,7 @@ const Home = () => {
 
           <div className="mt-12 md:hidden text-center">
             <Link to="/products" className="inline-block border border-white px-8 py-3 text-sm font-bold uppercase tracking-widest">
-              View All Products
+              Ver Todos os Produtos
             </Link>
           </div>
         </div>
@@ -211,12 +217,12 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="p-12 md:p-24 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/10">
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6">
-              Join the
+              Entre para a
               <br />
-              <span className="text-transparent stroke-text" style={{ WebkitTextStroke: '1px white' }}>List.</span>
+              <span className="text-transparent stroke-text" style={{ WebkitTextStroke: '1px white' }}>Lista.</span>
             </h2>
             <p className="text-zinc-400 text-lg max-w-md">
-              Get updates on new products and offers. No spam.
+              Receba novidades e ofertas. Sem spam.
             </p>
           </div>
 
@@ -225,15 +231,15 @@ const Home = () => {
               <div className="group relative">
                 <input
                   type="email"
-                  placeholder="ENTER EMAIL"
+                  placeholder="DIGITE SEU E-MAIL"
                   className="w-full bg-transparent border-b-2 border-zinc-800 py-4 text-xl font-bold text-white placeholder-zinc-700 focus:border-white focus:outline-none uppercase transition-colors"
                 />
               </div>
               <button className="w-full bg-white text-black py-5 font-black uppercase tracking-widest hover:bg-zinc-200 transition-colors">
-                Subscribe
+                Inscrever-se
               </button>
               <p className="text-center text-zinc-600 text-xs font-mono">
-                BY SUBSCRIBING YOU AGREE TO OUR T&CS.
+                AO SE INSCREVER VOCÊ CONCORDA COM NOSSOS TERMOS.
               </p>
             </form>
           </div>

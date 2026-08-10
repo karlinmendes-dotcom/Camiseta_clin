@@ -21,18 +21,18 @@ const Sizeguide = () => {
   const guideSteps = [
     {
       icon: ArrowLeftRight,
-      title: "Chest",
-      desc: "Measure across the fullest part of the chest, under the armpits, keeping the tape horizontal."
+      title: "Peito",
+      desc: "Meça na parte mais larga do peito, sob as axilas, mantendo a fita métrica na horizontal."
     },
     {
       icon: ArrowUpDown,
-      title: "Length",
-      desc: "Measure from the highest point of the shoulder (beside the collar) down to the bottom hem."
+      title: "Comprimento",
+      desc: "Meça do ponto mais alto do ombro (ao lado da gola) até a barra inferior."
     },
     {
       icon: Ruler,
-      title: "Sleeve",
-      desc: "Measure from the shoulder seam down to the end of the sleeve opening."
+      title: "Manga",
+      desc: "Meça da costura do ombro até o final da abertura da manga."
     }
   ];
 
@@ -56,10 +56,10 @@ const Sizeguide = () => {
               <Ruler className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-zinc-500">
-              SIZE GUIDE
+              GUIA DE TAMANHOS
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Find your perfect fit. Detailed measurements and advice to ensure you get exactly what you expect.
+              Encontre o tamanho perfeito. Medidas detalhadas e dicas para garantir exatamente o que você espera.
             </p>
           </motion.div>
         </div>
@@ -81,7 +81,7 @@ const Sizeguide = () => {
               >
                 <div className="flex items-center gap-3 mb-6">
                   <Shirt className="w-6 h-6 text-white" />
-                  <h2 className="text-xl font-bold">Fit Profile</h2>
+                  <h2 className="text-xl font-bold">Perfil de Ajuste</h2>
                 </div>
 
                 {/* Fit Slider */}
@@ -95,7 +95,7 @@ const Sizeguide = () => {
                     <div className="absolute top-0 left-0 bottom-0 w-2/3 bg-gradient-to-r from-zinc-600 to-white rounded-full" />
                   </div>
                   <p className="text-sm text-zinc-400 leading-relaxed pt-2">
-                    Measurements are indicative — always check each product's listing.
+                    As medidas são aproximadas — verifique sempre a ficha de cada produto.
                   </p>
                 </div>
 
@@ -103,9 +103,9 @@ const Sizeguide = () => {
                   <div className="flex items-start gap-3">
                     <Info className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                     <p className="text-sm text-zinc-400">
-                      <strong className="text-white block mb-1">Fit Reference</strong>
-                      All measurements are taken flat.<br/>
-                      When in doubt, size up.
+                      <strong className="text-white block mb-1">Referência de Ajuste</strong>
+                      Todas as medidas são tiradas em superfície plana.<br/>
+                      Em caso de dúvida, escolha um tamanho maior.
                     </p>
                   </div>
                 </div>
@@ -113,12 +113,12 @@ const Sizeguide = () => {
 
               {/* Quick Tips */}
               <div className="space-y-4">
-                <h3 className="font-bold text-white pl-2">Quick Tips</h3>
+                <h3 className="font-bold text-white pl-2">Dicas Rápidas</h3>
                 <ul className="space-y-3">
                   {[
-                    "Measurements are taken flat",
-                    "Check the care guide for cleaning",
-                    "When in doubt, size up"
+                    "Medidas tiradas em superfície plana",
+                    "Veja o guia de cuidados para lavagem",
+                    "Em caso de dúvida, escolha um tamanho maior"
                   ].map((tip, i) => (
                     <li key={i} className="flex items-center gap-3 text-zinc-400 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-zinc-600" />
@@ -138,14 +138,14 @@ const Sizeguide = () => {
               >
                 {/* Table Header & Toggle */}
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-bold">Measurements</h2>
+                  <h2 className="text-2xl font-bold">Medidas</h2>
                   
                   <div className="flex bg-zinc-900 p-1 rounded-lg border border-zinc-800">
                     <button 
                       onClick={() => setUnit('in')}
                       className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${unit === 'in' ? 'bg-white text-black shadow-lg' : 'text-zinc-500 hover:text-white'}`}
                     >
-                      INCHES
+                      POLEGADAS
                     </button>
                     <button 
                       onClick={() => setUnit('cm')}
@@ -161,10 +161,10 @@ const Sizeguide = () => {
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-zinc-900/50 text-zinc-500 text-xs uppercase tracking-wider font-bold">
-                        <th className="p-5">Size</th>
-                        <th className="p-5">Chest Width</th>
-                        <th className="p-5">Body Length</th>
-                        <th className="p-5">Sleeve Length</th>
+                        <th className="p-5">Tamanho</th>
+                        <th className="p-5">Largura do Peito</th>
+                        <th className="p-5">Comprimento</th>
+                        <th className="p-5">Comprimento da Manga</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-zinc-800">
@@ -189,13 +189,13 @@ const Sizeguide = () => {
                 </div>
                 
                 <p className="mt-4 text-xs text-zinc-500 text-right">
-                  * Tolerance +/- 0.5 inches.
+                  * Tolerância de +/- 0,5 polegadas.
                 </p>
               </motion.div>
 
               {/* How to Measure Cards */}
               <div className="mt-16">
-                <h3 className="text-xl font-bold mb-8">How to Measure</h3>
+                <h3 className="text-xl font-bold mb-8">Como Medir</h3>
                 <div className="grid md:grid-cols-3 gap-6">
                   {guideSteps.map((step, i) => {
                     const Icon = step.icon;

@@ -29,18 +29,18 @@ const ShippingReturns = () => {
   const returnSteps = [
     {
       step: "01",
-      title: "Request Return",
-      desc: "Log into your account or contact support to generate a return reference number."
+      title: "Solicitar Devolução",
+      desc: "Acesse sua conta ou fale com o suporte para gerar um número de referência de devolução."
     },
     {
       step: "02",
-      title: "Pack Securely",
-      desc: "Place items (unworn, with tags) in original packaging. Include the order slip."
+      title: "Embalar com Segurança",
+      desc: "Coloque os itens (sem uso, com etiquetas) na embalagem original. Inclua o comprovante do pedido."
     },
     {
       step: "03",
-      title: "Ship & Refund",
-      desc: "Send via tracked mail. Refund processed to original payment within 7 days of receipt."
+      title: "Enviar e Receber Reembolso",
+      desc: "Envie pelo correio com rastreamento. O reembolso é processado no pagamento original em até 7 dias após o recebimento."
     }
   ];
 
@@ -65,11 +65,11 @@ const ShippingReturns = () => {
             </div>
             
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-zinc-500">
-              SHIPPING & RETURNS
+              ENTREGA E DEVOLUÇÕES
             </h1>
             
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Everything you need to know about getting your gear and what to do if it doesn't fit perfectly.
+              Tudo o que você precisa saber sobre o envio dos seus produtos e o que fazer se algo não servir perfeitamente.
             </p>
           </motion.div>
         </div>
@@ -81,15 +81,15 @@ const ShippingReturns = () => {
           <div className="flex flex-wrap justify-center gap-6 md:gap-12 text-sm font-bold uppercase tracking-wider text-zinc-400">
             <span className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-white" />
-              1-2 Day Processing
+              Processamento em 1-2 Dias
             </span>
             <span className="flex items-center gap-2">
               <Truck className="w-4 h-4 text-white" />
-              Free Shipping Available
+              Frete Grátis Disponível
             </span>
             <span className="flex items-center gap-2">
               <RotateCcw className="w-4 h-4 text-white" />
-              30-Day Returns
+              Devoluções em 30 Dias
             </span>
           </div>
         </div>
@@ -109,7 +109,7 @@ const ShippingReturns = () => {
             <div>
               <motion.div variants={itemVariants} className="flex items-center gap-4 mb-10">
                 <div className="h-px flex-1 bg-zinc-800"></div>
-                <h2 className="text-2xl font-black uppercase tracking-wider text-white">Shipping Information</h2>
+                <h2 className="text-2xl font-black uppercase tracking-wider text-white">Informações de Entrega</h2>
                 <div className="h-px flex-1 bg-zinc-800"></div>
               </motion.div>
 
@@ -123,21 +123,21 @@ const ShippingReturns = () => {
                       <div className="p-2 bg-zinc-800 rounded-lg">
                         <Truck className="w-6 h-6 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold">Domestic Shipping</h3>
+                      <h3 className="text-xl font-bold">Entrega Nacional</h3>
                     </div>
                     
                     <div className="space-y-6">
                       <div>
-                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Timeline</div>
-                        <div className="text-2xl font-bold text-white">3 — 7 Business Days</div>
+                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Prazo</div>
+                        <div className="text-2xl font-bold text-white">3 — 7 Dias Úteis</div>
                       </div>
                       <div>
-                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Standard Cost</div>
-                        <div className="text-white">Free on qualifying orders</div>
+                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Custo Padrão</div>
+                        <div className="text-white">Grátis em pedidos qualificados</div>
                       </div>
                       <div className="pt-4 border-t border-zinc-800">
                         <p className="text-zinc-400 text-sm leading-relaxed">
-                          Orders placed before 2PM are typically processed the same day. Tracking details are emailed upon dispatch.
+                          Pedidos feitos antes das 14h geralmente são processados no mesmo dia. Os dados de rastreamento são enviados por e-mail após a postagem.
                         </p>
                       </div>
                     </div>
@@ -153,23 +153,23 @@ const ShippingReturns = () => {
                       <div className="p-2 bg-zinc-800 rounded-lg">
                         <Globe className="w-6 h-6 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold">International</h3>
+                      <h3 className="text-xl font-bold">Internacional</h3>
                     </div>
                     
                     <div className="space-y-6">
                       <div>
-                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Timeline</div>
-                        <div className="text-2xl font-bold text-white">7 — 21 Business Days</div>
+                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Prazo</div>
+                        <div className="text-2xl font-bold text-white">7 — 21 Dias Úteis</div>
                       </div>
                       <div>
-                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Cost</div>
-                        <div className="text-white">Calculated at checkout</div>
+                        <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Custo</div>
+                        <div className="text-white">Calculado no checkout</div>
                       </div>
                       <div className="pt-4 border-t border-zinc-800">
                         <div className="flex gap-3">
                           <AlertCircle className="w-5 h-5 text-zinc-500 shrink-0" />
                           <p className="text-zinc-400 text-xs leading-relaxed">
-                            <span className="text-white font-bold">Customs Notice:</span> Import duties and taxes may apply upon arrival in your country. These fees are the responsibility of the recipient.
+                            <span className="text-white font-bold">Aviso Alfandegário:</span> Impostos e taxas de importação podem ser cobrados na chegada ao seu país. Esses custos são de responsabilidade do destinatário.
                           </p>
                         </div>
                       </div>
@@ -183,15 +183,15 @@ const ShippingReturns = () => {
             <div>
               <motion.div variants={itemVariants} className="flex items-center gap-4 mb-10">
                 <div className="h-px flex-1 bg-zinc-800"></div>
-                <h2 className="text-2xl font-black uppercase tracking-wider text-white">Returns & Refunds</h2>
+                <h2 className="text-2xl font-black uppercase tracking-wider text-white">Devoluções e Reembolsos</h2>
                 <div className="h-px flex-1 bg-zinc-800"></div>
               </motion.div>
 
               <div className="bg-zinc-900/20 border border-zinc-800 rounded-3xl p-8 md:p-12">
                 <motion.div variants={itemVariants} className="text-center max-w-2xl mx-auto mb-16">
                   <p className="text-lg text-zinc-300">
-                    We accept returns within <span className="text-white font-bold border-b border-white">30 days</span> of delivery. 
-                    Items must be unworn, unwashed, and have original tags attached.
+                    Aceitamos devoluções em até <span className="text-white font-bold border-b border-white">30 dias</span> após a entrega. 
+                    Os itens devem estar sem uso, sem lavagem e com as etiquetas originais.
                   </p>
                 </motion.div>
 
@@ -207,7 +207,7 @@ const ShippingReturns = () => {
                       className="relative z-10 flex flex-col items-center text-center"
                     >
                       <div className="w-24 h-24 rounded-full bg-black border-4 border-zinc-800 flex flex-col items-center justify-center mb-6 shadow-xl">
-                        <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-widest">Step</span>
+                        <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-widest">Etapa</span>
                         <span className="text-2xl font-black text-white">{step.step}</span>
                       </div>
                       <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
@@ -225,12 +225,12 @@ const ShippingReturns = () => {
                 >
                   <div className="flex items-center gap-2 text-zinc-400 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-500" />
-                    <span>Refunds issued to original payment method</span>
+                    <span>Reembolsos feitos no método de pagamento original</span>
                   </div>
                   <div className="hidden md:block w-1 h-1 bg-zinc-800 rounded-full"></div>
                   <div className="flex items-center gap-2 text-zinc-400 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-500" />
-                    <span>Shipping costs non-refundable (unless our error)</span>
+                    <span>Custos de envio não reembolsáveis (exceto por erro nosso)</span>
                   </div>
                 </motion.div>
               </div>

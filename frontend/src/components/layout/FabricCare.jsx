@@ -32,23 +32,23 @@ const ProductCare = () => {
   const careSteps = [
     {
       icon: Package,
-      title: "Handle with Care",
-      desc: "Follow the included instructions and keep packaging for returns and storage."
+      title: "Manuseie com Cuidado",
+      desc: "Siga as instruções incluídas e guarde a embalagem para devoluções e armazenamento."
     },
     {
       icon: Ban,
-      title: "Avoid Damage",
-      desc: "Keep your purchase away from extreme heat, moisture, and rough handling."
+      title: "Evite Danos",
+      desc: "Mantenha seu produto longe de calor extremo, umidade e manuseio brusco."
     },
     {
       icon: Wind,
-      title: "Store Properly",
-      desc: "Store in a clean, dry place to keep it in the best condition for longer."
+      title: "Guarde Corretamente",
+      desc: "Guarde em local limpo e seco para manter a melhor condição por mais tempo."
     },
     {
       icon: ThermometerSun,
-      title: "Follow Instructions",
-      desc: "Each product ships with specific care guidance — check the label before cleaning."
+      title: "Siga as Instruções",
+      desc: "Cada produto acompanha orientações específicas de cuidado — confira a etiqueta antes de lavar."
     }
   ];
 
@@ -74,11 +74,11 @@ const ProductCare = () => {
             </div>
 
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-zinc-500">
-              PRODUCT CARE
+              CUIDADOS COM O PRODUTO
             </h1>
 
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Practical guidance to keep your purchase in great condition.
+              Orientações práticas para manter seu produto em ótimo estado.
             </p>
           </motion.div>
         </div>
@@ -99,7 +99,7 @@ const ProductCare = () => {
               <div>
                 <motion.h2 variants={itemVariants} className="text-3xl font-black mb-8 flex items-center gap-3">
                   <Scale className="w-6 h-6 text-zinc-500" />
-                  Quality Standards
+                  Padrões de Qualidade
                 </motion.h2>
 
                 <div className="grid gap-4">
@@ -108,10 +108,10 @@ const ProductCare = () => {
                       <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
                         <Package className="w-5 h-5 text-white" />
                       </div>
-                      <span className="text-xs font-mono text-zinc-500 uppercase">Inspection</span>
+                      <span className="text-xs font-mono text-zinc-500 uppercase">Inspeção</span>
                     </div>
-                    <div className="text-3xl font-black mb-1">100%<span className="text-lg text-zinc-500 font-medium ml-1">Checked</span></div>
-                    <p className="text-sm text-zinc-400">Every item is inspected before it ships to ensure it matches the description.</p>
+                    <div className="text-3xl font-black mb-1">100%<span className="text-lg text-zinc-500 font-medium ml-1">Verificado</span></div>
+                    <p className="text-sm text-zinc-400">Cada item é inspecionado antes do envio para garantir que corresponde à descrição.</p>
                   </motion.div>
 
                   <motion.div variants={itemVariants} className="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800 backdrop-blur-sm">
@@ -119,18 +119,18 @@ const ProductCare = () => {
                       <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
                         <Leaf className="w-5 h-5 text-white" />
                       </div>
-                      <span className="text-xs font-mono text-zinc-500 uppercase">Responsibility</span>
+                      <span className="text-xs font-mono text-zinc-500 uppercase">Responsabilidade</span>
                     </div>
-                    <div className="text-3xl font-black mb-1">Zero<span className="text-lg text-zinc-500 font-medium ml-1">Waste</span></div>
-                    <p className="text-sm text-zinc-400">Sourced and produced responsibly, with durable packaging.</p>
+                    <div className="text-3xl font-black mb-1">Zero<span className="text-lg text-zinc-500 font-medium ml-1">Desperdício</span></div>
+                    <p className="text-sm text-zinc-400">Produzido de forma responsável, com embalagens duráveis.</p>
                   </motion.div>
                 </div>
               </div>
 
               <motion.div variants={itemVariants} className="pt-8 border-t border-zinc-800">
-                <h3 className="text-xl font-bold mb-4 text-white">Why It Matters</h3>
+                <h3 className="text-xl font-bold mb-4 text-white">Por Que Isso Importa</h3>
                 <p className="text-zinc-400 leading-relaxed">
-                  A little care goes a long way. Following these simple guidelines extends the life of your purchase and keeps it looking great.
+                  Um pouco de cuidado faz toda a diferença. Seguir estas orientações simples prolonga a vida do seu produto e o mantém com ótima aparência.
                 </p>
               </motion.div>
             </div>
@@ -139,7 +139,7 @@ const ProductCare = () => {
             <div className="lg:col-span-7">
               <motion.h2 variants={itemVariants} className="text-3xl font-black mb-8 flex items-center gap-3">
                 <Sparkles className="w-6 h-6 text-zinc-500" />
-                Care Guide
+                Guia de Cuidados
               </motion.h2>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-12">
@@ -165,20 +165,20 @@ const ProductCare = () => {
 
               <motion.div variants={itemVariants} className="rounded-3xl bg-zinc-900/50 border border-zinc-800 overflow-hidden">
                 <div className="p-8">
-                  <h3 className="text-xl font-bold text-white mb-6">Longevity & Care</h3>
+                  <h3 className="text-xl font-bold text-white mb-6">Durabilidade e Cuidados</h3>
                   <div className="space-y-6">
                     <div className="flex gap-4">
                       <div className="w-1.5 h-full min-h-[50px] bg-red-500/50 rounded-full" />
                       <div>
-                        <h4 className="text-white font-bold text-sm mb-1">Small Repairs</h4>
-                        <p className="text-zinc-400 text-sm">Address small issues early — a quick repair extends the life of your purchase significantly.</p>
+                        <h4 className="text-white font-bold text-sm mb-1">Pequenos Reparos</h4>
+                        <p className="text-zinc-400 text-sm">Resolva pequenos problemas cedo — um reparo rápido prolonga significativamente a vida do seu produto.</p>
                       </div>
                     </div>
                     <div className="flex gap-4">
                       <div className="w-1.5 h-full min-h-[50px] bg-green-500/50 rounded-full" />
                       <div>
-                        <h4 className="text-white font-bold text-sm mb-1">Sustainable Approach</h4>
-                        <p className="text-zinc-400 text-sm">Buying well and caring for what you own is the most sustainable choice of all.</p>
+                        <h4 className="text-white font-bold text-sm mb-1">Abordagem Sustentável</h4>
+                        <p className="text-zinc-400 text-sm">Comprar bem e cuidar do que você tem é a escolha mais sustentável de todas.</p>
                       </div>
                     </div>
                   </div>

@@ -37,14 +37,14 @@ const About = () => {
           >
             {/* CUSTOMIZE: about page hero copy */}
             <span className="inline-block py-1 px-3 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-bold tracking-widest uppercase mb-6">
-              Base Template
+              Nossa Loja
             </span>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">
-              A CLEAN <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-600">FOUNDATION.</span>
+              UMA BASE <br className="hidden md:block" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-600">LIMPA.</span>
             </h1>
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              A reusable, business-neutral base. Replace the copy, keep the engineering.
+              Uma base reutilizável e neutra. Troque o conteúdo, mantenha a engenharia.
             </p>
           </motion.div>
         </div>
@@ -65,8 +65,8 @@ const About = () => {
               <div className="absolute -inset-4 bg-zinc-900/50 border border-zinc-800 rounded-2xl -z-10 transform -rotate-2"></div>
               <div className="rounded-xl overflow-hidden border border-zinc-800 grayscale hover:grayscale-0 transition-all duration-700">
                 <img
-                  src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                  alt="Our Studio"
+                  src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1200&auto=format&fit=crop"
+                  alt="Nosso Estúdio"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -80,31 +80,31 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               {/* CUSTOMIZE: company story */}
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight">The Foundation</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight">Nossa História</h2>
               <div className="space-y-6 text-zinc-400 leading-relaxed">
                 <p>
-                  This application started as a full-stack storefront template: authentication, a catalog, a shopping cart, orders, and an admin console — all wired to a modern, serverless database.
+                  Esta aplicação começou como um template de loja completa: autenticação, catálogo, carrinho de compras, pedidos e painel admin — tudo conectado a um banco de dados serverless moderno.
                 </p>
                 <p>
-                  The engineering is intentionally business-neutral. Every visual identity element, piece of copy, and piece of sample data was stripped out so the next project starts clean.
+                  A engenharia é intencionalmente neutra. Cada elemento de identidade visual, texto e dado de exemplo foi removido para que o próximo projeto comece limpo.
                 </p>
                 <p>
-                  Your story starts here. Tell it with your own words, your own products, and your own brand.
+                  Sua história começa aqui. Conte-a com suas próprias palavras, seus próprios produtos e sua própria marca.
                 </p>
               </div>
               
               <div className="mt-8 grid grid-cols-3 gap-4 border-t border-zinc-900 pt-8">
                 <div>
                   <h3 className="text-3xl font-black text-white">100%</h3>
-                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Reusable</p>
+                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Reutilizável</p>
                 </div>
                 <div>
                   <h3 className="text-3xl font-black text-white">01</h3>
-                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Foundation</p>
+                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Base</p>
                 </div>
                 <div>
                   <h3 className="text-3xl font-black text-white">∞</h3>
-                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Possibilities</p>
+                  <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Possibilidades</p>
                 </div>
               </div>
             </motion.div>
@@ -116,8 +116,8 @@ const About = () => {
       <section className="py-24 bg-zinc-950">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why We Exist</h2>
-            <p className="text-zinc-500">The four pillars that define our craftsmanship.</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Por Que Existimos</h2>
+            <p className="text-zinc-500">Os quatro pilares que definem nosso trabalho.</p>
           </div>
 
           <motion.div 
@@ -131,23 +131,23 @@ const About = () => {
             {[
               { 
                 icon: Shirt, 
-                title: "Quality", 
-                desc: "Built on a solid foundation — quality you can rely on." 
+                title: "Qualidade", 
+                desc: "Construída sobre uma base sólida — qualidade em que você confia." 
               },
               { 
                 icon: Leaf, 
-                title: "Care", 
-                desc: "Thoughtful service at every step of the journey." 
+                title: "Cuidado", 
+                desc: "Atendimento atencioso em cada etapa da jornada." 
               },
               { 
                 icon: Heart, 
-                title: "Customer First", 
-                desc: "We don't just sell; we build relationships. Satisfaction guaranteed." 
+                title: "Cliente Primeiro", 
+                desc: "Não apenas vendemos; construímos relacionamentos. Satisfação garantida." 
               },
               { 
                 icon: Truck, 
-                title: "Delivery", 
-                desc: "Tracked delivery options, wherever you are." 
+                title: "Entrega", 
+                desc: "Opções de entrega rastreada, onde você estiver." 
               }
             ].map((item, idx) => (
               <motion.div 
@@ -173,16 +173,16 @@ const About = () => {
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <Star className="w-12 h-12 text-zinc-800 mx-auto mb-6 animate-spin-slow" />
           <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight text-white">
-            READY TO MAKE IT YOURS?
+            PRONTO PARA FAZER SUA LOJA?
           </h2>
           <p className="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">
-            This base is ready to become your product. Start customizing today.
+            Esta base está pronta para virar o seu produto. Comece a personalizar hoje.
           </p>
           <Link
             to="/products"
             className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-zinc-200 transition-transform duration-300 hover:scale-105"
           >
-            Explore Products <ArrowRight className="w-5 h-5" />
+            Ver Produtos <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
         

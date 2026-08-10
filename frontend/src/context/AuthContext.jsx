@@ -2,6 +2,7 @@ import { createContext, useContext, useReducer, useEffect, useState } from 'reac
 import { toast } from 'react-hot-toast'
 import { useMutation, useQuery } from 'convex/react'
 import { api } from '../../convex/_generated/api'
+import { DEMO_USER } from '../config/constants'
 
 const AuthContext = createContext()
 
@@ -43,8 +44,10 @@ const readStoredSession = () => {
 
 export const AuthProvider = ({ children }) => {
   const initial = readStoredSession()
+  // Demo mode: when there is no signed-in user, everyone is the shared visitor
+  // (DEMO_USER) so the whole site is accessible without logging in.
   const [state, dispatch] = useReducer(authReducer, {
-    user: initial.user,
+    user: initial.user ?? DEMO_USER,
     token: initial.token,
     loading: false,
     error: null,
@@ -55,6 +58,15 @@ export const AuthProvider = ({ children }) => {
   const loginMutation = useMutation(api.auth.login)
   const adminLoginMutation = useMutation(api.auth.adminLogin)
   const logoutMutation = useMutation(api.auth.logout)
+  const ensureDemoMutation = useMutation(api.demo.ensure)
+
+  // Demo mode: make sure the shared demo user exists so protected queries
+  // resolve against a real document (creates it once, per database).
+  useEffect(() => {
+    if (!state.token) {
+      ensureDemoMutation().catch(() => {})
+    }
+  }, [state.token, ensureDemoMutation])
 
   // Verify the stored token against Convex on load and whenever it changes.
   const session = useQuery(
@@ -64,6 +76,8 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (!state.token) {
+      // Demo mode: the shared visitor is already set as the initial user and
+      // restored on logout — nothing else to do here.
       setIsAuthReady(true)
       return
     }
@@ -76,6 +90,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
       dispatch({ type: 'LOGOUT' })
+      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: DEMO_USER, token: null } })
     }
   }, [state.token, session])
 
@@ -87,10 +102,10 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('token', result.token)
       localStorage.setItem('user', JSON.stringify(result.user))
       dispatch({ type: 'LOGIN_SUCCESS', payload: { user: result.user, token: result.token } })
-      toast.success(isAdmin ? 'Admin access granted' : 'Login successful!')
+      toast.success(isAdmin ? 'Acesso de admin concedido' : 'Login realizado com sucesso!')
       return result.user
     } catch (err) {
-      const message = err?.data?.message || 'Login failed'
+      const message = err?.data?.message || 'Falha no login'
       dispatch({ type: 'LOGIN_FAILURE', payload: message })
       toast.error(message)
       throw err
@@ -104,10 +119,10 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('token', result.token)
       localStorage.setItem('user', JSON.stringify(result.user))
       dispatch({ type: 'LOGIN_SUCCESS', payload: { user: result.user, token: result.token } })
-      toast.success('Registration successful!')
+      toast.success('Cadastro realizado com sucesso!')
       return result.user
     } catch (err) {
-      const message = err?.data?.message || 'Registration failed'
+      const message = err?.data?.message || 'Falha no cadastro'
       dispatch({ type: 'LOGIN_FAILURE', payload: message })
       toast.error(message)
       throw err
@@ -123,7 +138,8 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     dispatch({ type: 'LOGOUT' })
-    toast.success('Logged out successfully')
+    dispatch({ type: 'LOGIN_SUCCESS', payload: { user: DEMO_USER, token: null } })
+    toast.success('Sessão encerrada — modo demonstração ativo')
   }
 
   const clearError = () => dispatch({ type: 'CLEAR_ERROR' })
@@ -143,6 +159,7 @@ export const AuthProvider = ({ children }) => {
         clearError,
         updateUser,
         isAuthReady,
+        isDemo: !state.token,
       }}
     >
       {children}

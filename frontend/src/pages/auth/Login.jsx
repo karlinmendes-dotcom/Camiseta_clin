@@ -61,10 +61,10 @@ const Login = () => {
           <div className="mb-12 relative">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-2 h-2 bg-white animate-pulse"></div>
-              <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">System_Access_Node</span>
+              <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Node_De_Acesso_Do_Sistema</span>
             </div>
             <h1 className="text-5xl font-black text-white uppercase tracking-tighter leading-[0.9]">
-              User<br />Login
+              Login<br />do Usuário
             </h1>
           </div>
 
@@ -73,7 +73,7 @@ const Login = () => {
             <div className="mb-8 border-l-2 border-red-500 bg-red-900/20 p-4 flex items-start gap-3 animate-in fade-in slide-in-from-left-2">
               <ShieldAlert className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Access Denied</p>
+                <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Acesso Negado</p>
                 <p className="text-xs text-red-300 font-mono">{error}</p>
               </div>
             </div>
@@ -85,7 +85,7 @@ const Login = () => {
             {/* Email */}
             <div className="group/field">
               <label htmlFor="email" className={labelClass}>
-                Identity / Email
+                Identidade / E-mail
               </label>
               <input
                 id="email"
@@ -93,7 +93,7 @@ const Login = () => {
                 type="email"
                 required
                 className={inputClass}
-                placeholder="USER@DOMAIN.COM"
+                placeholder="USUARIO@DOMINIO.COM"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -103,14 +103,14 @@ const Login = () => {
             <div className="group/field">
               <div className="flex justify-between items-end mb-2">
                  <label htmlFor="password" className={labelClass}>
-                   Security Key
+                   Chave de Segurança
                  </label>
                  <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="text-[9px] font-mono text-zinc-500 hover:text-white uppercase tracking-wider transition-colors"
                   >
-                    {showPassword ? '[ HIDE INPUT ]' : '[ SHOW INPUT ]'}
+                    {showPassword ? '[ OCULTAR ]' : '[ MOSTRAR ]'}
                   </button>
               </div>
               <div className="relative">
@@ -138,11 +138,11 @@ const Login = () => {
                   />
                   <div className="w-3 h-3 border border-zinc-600 peer-checked:bg-white peer-checked:border-white transition-all"></div>
                 </div>
-                <span className="text-[10px] font-mono text-zinc-500 group-hover/check:text-zinc-300 transition-colors uppercase tracking-wider">Keep Session Active</span>
+                <span className="text-[10px] font-mono text-zinc-500 group-hover/check:text-zinc-300 transition-colors uppercase tracking-wider">Manter Sessão Ativa</span>
               </label>
               
               <a href="#" className="text-[10px] font-mono text-zinc-500 hover:text-white transition-colors uppercase tracking-wider">
-                Forgot Key?
+                Esqueceu a chave?
               </a>
             </div>
 
@@ -158,21 +158,30 @@ const Login = () => {
                   <span className="w-4 h-4 border-2 border-zinc-400 border-t-black rounded-full animate-spin" />
                 ) : (
                   <>
-                    Authenticate <ArrowRight className="w-4 h-4" />
+                    Autenticar <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </span>
+            </button>
+
+            {/* Demo access — no login required */}
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="w-full border border-zinc-700 text-zinc-400 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 mt-4"
+            >
+              Explorar sem Login (Demo)
             </button>
           </form>
 
           {/* Footer / Register */}
           <div className="mt-10 pt-6 border-t border-white/10 flex justify-between items-center">
-            <span className="text-zinc-600 text-[10px] font-mono uppercase">No ID Found?</span>
+            <span className="text-zinc-600 text-[10px] font-mono uppercase">Não tem conta?</span>
             <Link 
               to="/register" 
               className="text-white font-bold uppercase tracking-wider text-xs border-b border-transparent hover:border-white transition-all pb-0.5"
             >
-              Register New User
+              Cadastrar Novo Usuário
             </Link>
           </div>
 
@@ -185,7 +194,7 @@ const Login = () => {
              className="inline-flex mt-4 mb-8 items-center bg-gray-500 gap-2 text-[10px] font-mono text-white hover:text-black transition-colors uppercase tracking-[0.2em] border border-transparent hover:border-zinc-800 px-4 py-2"
            >
              <Terminal className="w-3 h-3" />
-             Admin Login
+             Login Admin
            </Link>
         </div>
 

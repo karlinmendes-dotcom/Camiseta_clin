@@ -17,39 +17,39 @@ const Terms = () => {
   const termsData = [
     {
       icon: ScrollText,
-      title: "Acceptance of Terms",
-      summary: "The Basics",
-      content: "By accessing our website and purchasing products, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you may not use our services."
+      title: "Aceitação dos Termos",
+      summary: "Básico",
+      content: "Ao acessar nosso site e comprar produtos, você concorda em cumprir estes Termos de Serviço. Se não concordar com qualquer parte destes termos, não poderá usar nossos serviços."
     },
     {
       icon: CreditCard,
-      title: "Orders & Payments",
-      summary: "Billing",
-      content: "All orders are subject to availability. We reserve the right to refuse service. Prices for our products are subject to change without notice. We use secure third-party processors for all transactions."
+      title: "Pedidos e Pagamentos",
+      summary: "Cobrança",
+      content: "Todos os pedidos estão sujeitos à disponibilidade. Reservamo-nos o direito de recusar o serviço. Os preços dos produtos podem mudar sem aviso prévio. Usamos processadores terceirizados seguros em todas as transações."
     },
     {
       icon: RefreshCcw,
-      title: "Returns & Refunds",
-      summary: "Policy",
-      content: "Items can be returned within 30 days of delivery. Products must be unworn and in original packaging. Refunds are processed to the original payment method after inspection."
+      title: "Devoluções e Reembolsos",
+      summary: "Política",
+      content: "Os itens podem ser devolvidos em até 30 dias após a entrega. Os produtos devem estar sem uso e na embalagem original. Os reembolsos são processados no método de pagamento original após a inspeção."
     },
     {
       icon: Copyright,
-      title: "Intellectual Property",
-      summary: "Ownership",
-      content: "All content included on this site (text, graphics, logos, images) is the property of Your Store and is protected by international copyright laws."
+      title: "Propriedade Intelectual",
+      summary: "Propriedade",
+      content: "Todo o conteúdo deste site (textos, gráficos, logotipos, imagens) é propriedade da Sua Loja e é protegido por leis internacionais de direitos autorais."
     },
     {
       icon: AlertCircle,
-      title: "Limitation of Liability",
-      summary: "Disclaimer",
-      content: "Your Store shall not be liable for any indirect, incidental, or punitive damages arising from your use of our service or products procured using the service."
+      title: "Limitação de Responsabilidade",
+      summary: "Aviso",
+      content: "A Sua Loja não se responsabiliza por danos indiretos, incidentais ou punitivos decorrentes do uso do nosso serviço ou dos produtos adquiridos por meio dele."
     },
     {
       icon: Gavel,
-      title: "Governing Law",
-      summary: "Jurisdiction",
-      content: "These Terms shall be governed by and defined following the laws of [Your State/Country]. Any disputes shall be resolved within this jurisdiction."
+      title: "Lei Aplicável",
+      summary: "Jurisdição",
+      content: "Estes Termos serão regidos e interpretados de acordo com as leis de [Seu Estado/País]. Qualquer disputa será resolvida dentro desta jurisdição."
     }
   ];
 
@@ -89,16 +89,16 @@ const Terms = () => {
             
             <div className="flex items-center justify-center gap-3 mb-6">
               <span className="h-px w-8 bg-zinc-700" />
-              <span className="text-zinc-400 text-xs font-bold tracking-[0.2em] uppercase">Legal Agreement</span>
+              <span className="text-zinc-400 text-xs font-bold tracking-[0.2em] uppercase">Acordo Legal</span>
               <span className="h-px w-8 bg-zinc-700" />
             </div>
 
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-zinc-600">
-              Terms of Service
+              Termos de Serviço
             </h1>
             
             <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Please read these terms carefully. They govern your use of the Your Store website and our services.
+              Leia estes termos com atenção. Eles regem o uso do site Sua Loja e de nossos serviços.
             </p>
           </motion.div>
         </div>
@@ -115,7 +115,7 @@ const Terms = () => {
           >
             <ShieldCheck className="w-10 h-10 text-zinc-300 flex-shrink-0" />
             <p className="text-zinc-300 text-lg leading-relaxed text-left">
-              These terms constitute a legally binding agreement between you and Your Store. By accessing the site, you acknowledge that you have read, understood, and agree to be bound by these terms.
+              Estes termos constituem um acordo juridicamente vinculativo entre você e a Sua Loja. Ao acessar o site, você reconhece que leu, entendeu e concorda em cumprir estes termos.
             </p>
           </motion.div>
         </div>

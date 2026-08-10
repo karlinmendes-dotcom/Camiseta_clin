@@ -93,16 +93,16 @@ const Products = () => {
           >
             <div>
               <p className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-2">
-                /// Catalog
+                /// Catálogo
               </p>
               <h1 className="text-5xl md:text-8xl font-black tracking-tighter uppercase leading-[0.85] text-white">
-                All
-                <br />Products
+                Todos
+                <br />os Produtos
               </h1>
             </div>
             <div className="md:text-right">
               <p className="text-sm font-mono text-zinc-400 uppercase tracking-widest">
-                {totalProducts} Items Loaded
+                {totalProducts} Itens Carregados
               </p>
             </div>
           </motion.div>
@@ -118,7 +118,7 @@ const Products = () => {
             className="lg:hidden flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-zinc-400"
           >
             <SlidersHorizontalIcon className="w-4 h-4" />
-            Filter
+            Filtrar
           </button>
 
           {/* Desktop Search */}
@@ -128,7 +128,7 @@ const Products = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="SEARCH..."
+                placeholder="BUSCAR..."
                 className="w-full h-full bg-transparent px-6 text-xs font-bold uppercase placeholder-zinc-600 focus:outline-none text-white"
               />
               <button type="submit" className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white">
@@ -145,10 +145,10 @@ const Products = () => {
                 onChange={(e) => handleFilterChange({ ...filters, sort: e.target.value })}
                 className="appearance-none bg-transparent text-xs font-bold uppercase tracking-widest cursor-pointer focus:outline-none pr-6 text-white hover:text-zinc-400 transition-colors"
               >
-                <option value="newest">Latest</option>
-                <option value="price-low">Price: Low</option>
-                <option value="price-high">Price: High</option>
-                <option value="popular">Popular</option>
+                <option value="newest">Mais Recentes</option>
+                <option value="price-low">Preço: Menor</option>
+                <option value="price-high">Preço: Maior</option>
+                <option value="popular">Populares</option>
               </select>
               <ChevronDownIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 text-zinc-500 pointer-events-none" />
             </div>
@@ -182,7 +182,7 @@ const Products = () => {
             <div className="space-y-12">
               <div>
                 <h3 className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6 border-b border-white/10 pb-2">
-                  Refine
+                  Refinar
                 </h3>
                 <ProductFilters filters={filters} onFilterChange={handleFilterChange} />
               </div>
@@ -192,7 +192,7 @@ const Products = () => {
                   onClick={clearFilters}
                   className="text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors flex items-center gap-2 group"
                 >
-                  <XIcon className="w-3 h-3 group-hover:rotate-90 transition-transform" /> Clear All
+                  <XIcon className="w-3 h-3 group-hover:rotate-90 transition-transform" /> Limpar Tudo
                 </button>
               )}
             </div>
@@ -217,7 +217,7 @@ const Products = () => {
                   className="fixed inset-y-0 right-0 w-full max-w-sm bg-zinc-950 border-l border-white/10 z-50 flex flex-col"
                 >
                   <div className="flex items-center justify-between p-6 border-b border-white/10">
-                    <h2 className="text-xl font-black uppercase">Filter</h2>
+                    <h2 className="text-xl font-black uppercase">Filtrar</h2>
                     <button onClick={() => setShowFilters(false)}>
                       <XIcon className="w-6 h-6" />
                     </button>
@@ -232,13 +232,13 @@ const Products = () => {
                       onClick={clearFilters}
                       className="py-4 text-xs font-bold uppercase border border-zinc-800 text-zinc-400 hover:text-white hover:border-white transition-all"
                     >
-                      Reset
+                      Limpar
                     </button>
                     <button
                       onClick={() => setShowFilters(false)}
                       className="py-4 text-xs font-bold uppercase bg-white text-black hover:bg-zinc-200 transition-all"
                     >
-                      Show Results
+                      Ver Resultados
                     </button>
                   </div>
                 </motion.div>
@@ -258,7 +258,7 @@ const Products = () => {
                     disabled={currentPage === 1}
                     className="text-xs font-bold uppercase tracking-widest disabled:opacity-30 hover:text-zinc-400 transition-colors flex items-center gap-2"
                   >
-                    <ChevronLeftIcon className="w-4 h-4" /> Prev
+                    <ChevronLeftIcon className="w-4 h-4" /> Anterior
                   </button>
 
                   <div className="font-mono text-xs">
@@ -272,7 +272,7 @@ const Products = () => {
                     disabled={currentPage === totalPages}
                     className="text-xs font-bold uppercase tracking-widest disabled:opacity-30 hover:text-zinc-400 transition-colors flex items-center gap-2"
                   >
-                    Next <ChevronRightIcon className="w-4 h-4" />
+                    Próximo <ChevronRightIcon className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -281,16 +281,16 @@ const Products = () => {
             {!loading && products.length === 0 && (
               <div className="py-32 text-center border border-dashed border-white/10">
                 <p className="text-sm font-mono text-zinc-500 uppercase tracking-widest mb-4">
-                  0 Results Found
+                  0 Resultados Encontrados
                 </p>
                 <h3 className="text-2xl font-bold text-white mb-8">
-                  No items match your filters.
+                  Nenhum item corresponde aos filtros.
                 </h3>
                 <button
                   onClick={clearFilters}
                   className="px-8 py-3 border border-white text-white text-xs font-bold uppercase hover:bg-white hover:text-black transition-all"
                 >
-                  Reset Catalog
+                  Limpar Catálogo
                 </button>
               </div>
             )}

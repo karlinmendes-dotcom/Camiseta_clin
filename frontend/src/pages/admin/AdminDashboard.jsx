@@ -24,9 +24,9 @@ import { CURRENCY } from '../../config/constants';
 const AdminDashboard = () => {
   const { token } = useAuth();
 
-  const statsData = useQuery(api.admin.dashboardStats, token ? { token } : 'skip');
+  const statsData = useQuery(api.admin.dashboardStats, { token: token ?? '' });
   const productsData = useQuery(api.products.list, { limit: 5 });
-  const ordersData = useQuery(api.orders.listAll, token ? { token, limit: 5 } : 'skip');
+  const ordersData = useQuery(api.orders.listAll, { token: token ?? '', limit: 5 });
 
   const createProduct = useMutation(api.products.create);
   const updateProduct = useMutation(api.products.update);
@@ -92,10 +92,10 @@ const AdminDashboard = () => {
       };
       if (editingProduct) {
         await updateProduct({ ...payload, id: editingProduct._id });
-        toast.success('Product database updated');
+        toast.success('Produto atualizado');
       } else {
         await createProduct(payload);
-        toast.success('New entry created');
+        toast.success('Produto criado');
       }
       setShowProductForm(false);
       setEditingProduct(null);
@@ -121,11 +121,11 @@ const AdminDashboard = () => {
   };
 
   const handleDeleteProduct = async (productId) => {
-    if (!confirm('CONFIRM DELETION: This action cannot be undone.')) return;
+    if (!confirm('CONFIRMAR EXCLUSÃO: Esta ação não pode ser desfeita.')) return;
 
     try {
       await deleteProduct({ token, id: productId });
-      toast.success('Entry removed');
+      toast.success('Item removido');
     } catch (error) {
       toast.error('Delete failed');
     }
@@ -138,7 +138,7 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-white font-mono animate-pulse">LOADING SYSTEM DATA...</div>
+        <div className="text-white font-mono animate-pulse">CARREGANDO DADOS DO SISTEMA...</div>
       </div>
     );
   }
@@ -152,11 +152,11 @@ const AdminDashboard = () => {
           <div>
             <h1 className="text-2xl font-black tracking-tighter uppercase flex items-center gap-3">
               <Terminal className="w-6 h-6" />
-              Admin_Console
+              Console_Admin
             </h1>
             <div className="flex items-center gap-2 mt-1">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">System Operational</p>
+              <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">Sistema Operacional</p>
             </div>
           </div>
 
@@ -165,7 +165,7 @@ const AdminDashboard = () => {
             className="bg-white text-black hover:bg-zinc-200 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-all flex items-center gap-2 group"
           >
             <PlusIcon className="h-4 w-4 group-hover:rotate-90 transition-transform" />
-            New Entry
+            Novo Item
           </button>
         </div>
       </header>
@@ -176,7 +176,7 @@ const AdminDashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-zinc-800 mb-16 bg-zinc-900/20">
           <div className="p-8 border-b md:border-b-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
-              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_PRODUCTS</span>
+              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_DE_PRODUTOS</span>
               <PackageIcon className="h-4 w-4 text-zinc-600" />
             </div>
             <p className="text-4xl font-bold font-mono">{stats.totalProducts.toString().padStart(2, '0')}</p>
@@ -184,7 +184,7 @@ const AdminDashboard = () => {
 
           <div className="p-8 border-b md:border-b-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
-              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_ORDERS</span>
+              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_DE_PEDIDOS</span>
               <ShoppingCartIcon className="h-4 w-4 text-zinc-600" />
             </div>
             <p className="text-4xl font-bold font-mono">{stats.totalOrders.toString().padStart(2, '0')}</p>
@@ -192,7 +192,7 @@ const AdminDashboard = () => {
 
           <div className="p-8 border-b md:border-r-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
-              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">ACTIVE_USERS</span>
+              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">USUARIOS_ATIVOS</span>
               <UsersIcon className="h-4 w-4 text-zinc-600" />
             </div>
             <p className="text-4xl font-bold font-mono">{stats.totalUsers.toString().padStart(2, '0')}</p>
@@ -200,7 +200,7 @@ const AdminDashboard = () => {
 
           <div className="p-8 border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
-              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">REVENUE</span>
+              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">RECEITA</span>
               <Activity className="h-4 w-4 text-zinc-600" />
             </div>
             <p className="text-4xl font-bold font-mono text-white">{CURRENCY}{stats.totalRevenue.toLocaleString()}</p>
@@ -214,9 +214,9 @@ const AdminDashboard = () => {
             <div className="flex items-center justify-between mb-6 border-b border-zinc-800 pb-4">
               <h2 className="text-xl font-bold uppercase tracking-tight flex items-center gap-3">
                 <PackageIcon className="h-5 w-5 text-zinc-500" />
-                Inventory Log
+                Registro de Estoque
               </h2>
-              <span className="text-xs font-mono text-zinc-500">LATEST_ENTRIES</span>
+              <span className="text-xs font-mono text-zinc-500">ULTIMAS_ENTRADAS</span>
             </div>
 
             <div className="space-y-1">
@@ -228,7 +228,7 @@ const AdminDashboard = () => {
                     </div>
                     <div>
                       <p className="font-bold text-sm uppercase tracking-wide">{product.name}</p>
-                      <p className="text-xs font-mono text-zinc-500 mt-1">{CURRENCY}{product.price} // STOCK: {product.stock}</p>
+                      <p className="text-xs font-mono text-zinc-500 mt-1">{CURRENCY}{product.price} // ESTOQUE: {product.stock}</p>
                     </div>
                   </div>
                   <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -255,9 +255,9 @@ const AdminDashboard = () => {
             <div className="flex items-center justify-between mb-6 border-b border-zinc-800 pb-4">
               <h2 className="text-xl font-bold uppercase tracking-tight flex items-center gap-3">
                 <ShoppingCartIcon className="h-5 w-5 text-zinc-500" />
-                Transaction Log
+                Registro de Transações
               </h2>
-              <span className="text-xs font-mono text-zinc-500">RECENT_ACTIVITY</span>
+              <span className="text-xs font-mono text-zinc-500">ATIVIDADE_RECENTE</span>
             </div>
 
             <div className="space-y-1">
@@ -296,7 +296,7 @@ const AdminDashboard = () => {
             {/* Modal Header */}
             <div className="flex justify-between items-center p-6 border-b border-zinc-800 bg-zinc-900/30">
               <h2 className="text-lg font-bold uppercase tracking-widest flex items-center gap-2">
-                {editingProduct ? '>> UPDATE_DATABASE' : '>> INITIALIZE_PRODUCT'}
+                {editingProduct ? '>> ATUALIZAR_BANCO' : '>> NOVO_PRODUTO'}
               </h2>
               <button
                 onClick={() => {
@@ -314,14 +314,14 @@ const AdminDashboard = () => {
 
               <div className="space-y-6">
                 <div>
-                  <label className={labelClass}>Product Designation</label>
+                  <label className={labelClass}>Nome do Produto</label>
                   <div className="relative">
                     <input
                       type="text"
                       value={productForm.name}
                       onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                       className={inputClass}
-                      placeholder="ENTER NAME"
+                      placeholder="DIGITE O NOME"
                       required
                     />
                     <Package className="absolute right-2 top-3 w-4 h-4 text-zinc-700" />
@@ -329,13 +329,13 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Specifications</label>
+                  <label className={labelClass}>Especificações</label>
                   <div className="relative">
                     <textarea
                       value={productForm.description}
                       onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
                       className={`${inputClass} min-h-[80px] resize-none`}
-                      placeholder="ENTER DETAILS"
+                      placeholder="DIGITE OS DETALHES"
                       rows="3"
                       required
                     />
@@ -345,7 +345,7 @@ const AdminDashboard = () => {
 
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <label className={labelClass}>Unit Price</label>
+                    <label className={labelClass}>Preço Unitário</label>
                     <input
                       type="number"
                       value={productForm.price}
@@ -356,7 +356,7 @@ const AdminDashboard = () => {
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Inventory Count</label>
+                    <label className={labelClass}>Quantidade em Estoque</label>
                     <input
                       type="number"
                       value={productForm.stock}
@@ -369,7 +369,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Asset URL</label>
+                  <label className={labelClass}>URL da Imagem</label>
                   <div className="relative">
                     <input
                       type="url"
@@ -384,14 +384,14 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Category Tag</label>
+                  <label className={labelClass}>Categoria</label>
                   <div className="relative">
                     <input
                       type="text"
                       value={productForm.category}
                       onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
                       className={inputClass}
-                      placeholder="CATEGORY"
+                      placeholder="CATEGORIA"
                       required
                     />
                     <Tag className="absolute right-2 top-3 w-4 h-4 text-zinc-700" />
@@ -404,7 +404,7 @@ const AdminDashboard = () => {
                   type="submit"
                   className="flex-1 bg-white text-black hover:bg-zinc-200 font-bold uppercase tracking-widest py-4 transition-colors flex items-center justify-center gap-2 text-sm"
                 >
-                  {editingProduct ? 'Overwrite Data' : 'Execute Creation'}
+                  {editingProduct ? 'Atualizar' : 'Criar Produto'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -416,7 +416,7 @@ const AdminDashboard = () => {
                   }}
                   className="flex-1 bg-transparent border border-zinc-800 text-zinc-400 hover:text-white hover:border-white font-bold uppercase tracking-widest py-4 transition-all text-sm"
                 >
-                  Abort
+                  Cancelar
                 </button>
               </div>
             </form>

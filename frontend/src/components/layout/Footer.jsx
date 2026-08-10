@@ -6,7 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Minus,
-  Zap
+  Shirt
 } from 'lucide-react';
 
 const Footer = () => {
@@ -20,9 +20,9 @@ const Footer = () => {
         <div className="max-w-[1800px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
             {[
-              { title: 'SHIPPING', desc: 'Global Tracked Delivery' },
-              { title: 'SECURITY', desc: '256-Bit SSL Encryption' },
-              { title: 'WARRANTY', desc: '30-Day Quality Guarantee' }
+              { title: 'ENTREGA', desc: 'Entrega Rastreada Global' },
+              { title: 'SEGURANÇA', desc: 'Criptografia SSL 256 Bits' },
+              { title: 'GARANTIA', desc: 'Garantia de 30 Dias' }
             ].map((item, idx) => (
               <div key={idx} className="py-6 px-8 flex items-center justify-between hover:bg-white hover:text-black transition-colors duration-300 group cursor-default">
                 <span className="font-mono text-xs uppercase tracking-widest">{`0${idx + 1} /// ${item.title}`}</span>
@@ -42,17 +42,17 @@ const Footer = () => {
             <div>
               <div className="mb-8">
                 <div className="w-12 h-12 bg-white flex items-center justify-center mb-6">
-                  <span className="font-black text-black text-2xl leading-none">A</span>
+                  <Shirt className="w-6 h-6 text-black" strokeWidth={2.5} />
                 </div>
                 {/* CUSTOMIZE: footer brand statement */}
                 <h2 className="text-4xl font-black tracking-tighter uppercase leading-[0.9]">
-                  Built<br/>To Adapt.
+                  Feita<br/>Para Adaptar.
                 </h2>
               </div>
               <p className="text-zinc-500 text-sm max-w-xs font-mono leading-relaxed">
-                // BASE TEMPLATE<br/>
-                A clean foundation for your next product.<br/>
-                Reusable engineering, ready to be customized.
+                // LOJA DE CAMISAS<br/>
+                Uma base limpa para o seu próximo produto.<br/>
+                Engenharia reutilizável, pronta para personalizar.
               </p>
             </div>
 
@@ -65,7 +65,7 @@ const Footer = () => {
                   className="group flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:text-zinc-400 transition-colors"
                 >
                   <Icon className="w-4 h-4" />
-                  <span className="hidden md:block opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">Follow</span>
+                  <span className="hidden md:block opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">Seguir</span>
                 </a>
               ))}
             </div>
@@ -78,13 +78,13 @@ const Footer = () => {
               {/* Section 1 */}
               <div>
                 <h4 className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6">
-                  Directory
+                  Diretório
                 </h4>
                 <ul className="space-y-4">
-                  {['Shop Collection', 'New Arrivals', 'About Studio', 'Journal'].map((link, i) => {
+                  {['Coleção', 'Novidades', 'Sobre Nós', 'Blog'].map((link, i) => {
                     let path = '/products'
-                    if (link === 'About Studio') path = '/about'
-                    if (link === 'Journal') path = '/journal'
+                    if (link === 'Sobre Nós') path = '/about'
+                    if (link === 'Blog') path = '/journal'
                     return (
                       <li key={i}>
                             <Link
@@ -102,13 +102,13 @@ const Footer = () => {
 
               {/* Section 2 */}
               <div>
-                <h4 className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6">Support</h4>
+                <h4 className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6">Suporte</h4>
                 <ul className="space-y-2">
-                  {['Product Care', 'Shipping & Returns', 'Size Guide', 'Contact Us'].map((link, i) => {
+                  {['Cuidados com o Produto', 'Entrega e Devoluções', 'Guia de Tamanhos', 'Fale Conosco'].map((link, i) => {
                     let path = '/contact';
-                    if (link === 'Product Care') path = '/care';
-                    if (link === 'Shipping & Returns') path = '/shipping-returns';
-                    if (link === 'Size Guide') path = '/size-guide';
+                    if (link === 'Cuidados com o Produto') path = '/care';
+                    if (link === 'Entrega e Devoluções') path = '/shipping-returns';
+                    if (link === 'Guia de Tamanhos') path = '/size-guide';
                     return (
                       <li key={i}>
                         <Link to={path} onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group">
@@ -126,12 +126,12 @@ const Footer = () => {
           {/* --- RIGHT: Newsletter (Span 4) --- */}
           <div className="lg:col-span-4 p-8 md:p-16 flex flex-col justify-center bg-zinc-950">
             <h3 className="text-2xl font-bold uppercase mb-2">Newsletter</h3>
-            <p className="text-zinc-500 text-sm mb-8">Subscribe for updates on new products and offers.</p>
+            <p className="text-zinc-500 text-sm mb-8">Assine para receber novidades e ofertas.</p>
             
             <form className="relative group" onSubmit={(e) => e.preventDefault()}>
               <input 
                 type="email" 
-                placeholder="EMAIL ADDRESS" 
+                placeholder="SEU E-MAIL" 
                 className="w-full bg-transparent border-b border-zinc-700 py-4 text-white placeholder-zinc-700 focus:outline-none focus:border-white transition-colors uppercase font-bold tracking-wide"
               />
               <button className="absolute right-0 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white transition-colors">
@@ -141,7 +141,7 @@ const Footer = () => {
 
             <div className="mt-auto pt-12">
               <p className="font-mono text-[10px] text-zinc-600 uppercase">
-                Base Template <br/>
+                Loja de Camisas <br/>
                 Freebuff + Convex
               </p>
             </div>
@@ -154,7 +154,7 @@ const Footer = () => {
       <div className="border-t border-white/10 overflow-hidden">
         <div className="max-w-[1800px] mx-auto px-4">
           <h1 className="text-[12vw] sm:text-[13.5vw] leading-[0.8] font-black tracking-tighter text-zinc-900 select-none text-center pointer-events-none">
-            YOUR STORE
+            SUA LOJA
           </h1>
         </div>
       </div>
@@ -162,11 +162,11 @@ const Footer = () => {
       {/* 4. Bottom Legal Bar */}
       <div className="bg-white text-black py-2">
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-2 text-[10px] font-mono uppercase font-bold tracking-widest">
-          <p>© {currentYear} Your Store. All rights reserved.</p>
-          <p>Powered by Freebuff + Convex</p>
+          <p>© {currentYear} Sua Loja. Todos os direitos reservados.</p>
+          <p>Feito com Freebuff + Convex</p>
           <div className="flex gap-6">
-            <Link to="/privacy" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Privacy</Link>
-            <Link to="/terms" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Terms</Link>
+            <Link to="/privacy" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Privacidade</Link>
+            <Link to="/terms" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Termos</Link>
           </div>
         </div>
       </div>

@@ -19,7 +19,7 @@ const Orders = () => {
   const [expandedOrder, setExpandedOrder] = useState(null);
   const { user, token } = useAuth();
 
-  const orders = useQuery(api.orders.listMy, token ? { token } : 'skip');
+  const orders = useQuery(api.orders.listMy, { token: token ?? '' });
   const loading = orders === undefined;
 
   // Bespoke status styling
@@ -27,13 +27,13 @@ const Orders = () => {
     const statusLower = status?.toLowerCase();
     switch (statusLower) {
       case 'delivered':
-        return { color: 'bg-emerald-500', text: 'text-emerald-500', label: 'Delivered' };
+        return { color: 'bg-emerald-500', text: 'text-emerald-500', label: 'Entregue' };
       case 'shipped':
-        return { color: 'bg-blue-500', text: 'text-blue-500', label: 'In Transit' };
+        return { color: 'bg-blue-500', text: 'text-blue-500', label: 'Em Trânsito' };
       case 'processing':
-        return { color: 'bg-zinc-500', text: 'text-zinc-400', label: 'Processing' };
+        return { color: 'bg-zinc-500', text: 'text-zinc-400', label: 'Processando' };
       case 'cancelled':
-        return { color: 'bg-red-500', text: 'text-red-500', label: 'Cancelled' };
+        return { color: 'bg-red-500', text: 'text-red-500', label: 'Cancelado' };
       default:
         return { color: 'bg-zinc-500', text: 'text-zinc-500', label: status };
     }
@@ -61,7 +61,7 @@ const Orders = () => {
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-t-2 border-white rounded-full animate-spin"></div>
-          <p className="text-zinc-500 text-xs font-mono uppercase tracking-widest">Loading Data</p>
+          <p className="text-zinc-500 text-xs font-mono uppercase tracking-widest">Carregando Dados</p>
         </div>
       </div>
     );
@@ -76,14 +76,14 @@ const Orders = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
             <div>
               <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-white mb-2">
-                Orders
+                Pedidos
               </h1>
               <p className="text-zinc-500 font-mono text-xs uppercase tracking-widest">
-                {orders?.length ?? 0} Transactions Found // {user?.email}
+                {orders?.length ?? 0} Transações Encontradas // {user?.email}
               </p>
             </div>
             <Link to="/products" className="group flex items-center gap-2 text-sm font-bold hover:text-zinc-300 transition-colors">
-              Browse Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Ver Produtos <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
@@ -100,13 +100,13 @@ const Orders = () => {
             <div className="w-20 h-20 bg-zinc-900 rounded-full flex items-center justify-center mb-6">
               <ShoppingBag className="h-8 w-8 text-zinc-600" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-2">No Purchase History</h2>
-            <p className="text-zinc-500 mb-8 font-mono text-sm">You haven't placed any orders yet.</p>
+            <h2 className="text-xl font-bold text-white mb-2">Nenhum Histórico de Compras</h2>
+            <p className="text-zinc-500 mb-8 font-mono text-sm">Você ainda não fez nenhum pedido.</p>
             <Link
               to="/products"
               className="px-8 py-3 bg-white text-black font-bold rounded-lg hover:bg-zinc-200 transition-all"
             >
-              Shop Now
+              Comprar Agora
             </Link>
           </motion.div>
         ) : (
@@ -148,7 +148,7 @@ const Orders = () => {
                         <div className="flex items-center gap-3 text-xs text-zinc-500 font-mono uppercase">
                           <span>{formatDate(order._creationTime)}</span>
                           <span className="w-1 h-1 bg-zinc-800 rounded-full"></span>
-                          <span>{order.items.length} Item{order.items.length > 1 && 's'}</span>
+                          <span>{order.items.length} {order.items.length > 1 ? 'Itens' : 'Item'}</span>
                         </div>
                       </div>
                     </div>
@@ -194,7 +194,7 @@ const Orders = () => {
                                 <div className="flex-1 min-w-0">
                                   <h4 className="text-white font-bold truncate">{item.name}</h4>
                                   <p className="text-zinc-500 text-xs font-mono mt-1">
-                                    SIZE: {item.size || 'N/A'} <span className="mx-2">/</span> QTY: {item.quantity}
+                                    TAMANHO: {item.size || 'N/D'} <span className="mx-2">/</span> QTD: {item.quantity}
                                   </p>
                                 </div>
                                 <div className="text-white font-mono text-sm">
@@ -210,7 +210,7 @@ const Orders = () => {
                             {order.shippingAddress && (
                               <div>
                                 <h5 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                  <Truck className="w-3 h-3" /> Shipping Details
+                                  <Truck className="w-3 h-3" /> Dados de Entrega
                                 </h5>
                                 <div className="text-sm text-zinc-300 leading-relaxed">
                                   <p className="text-white font-bold mb-1">{order.shippingAddress.name}</p>
@@ -224,7 +224,7 @@ const Orders = () => {
                             {/* Payment Summary */}
                             <div>
                               <h5 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                <CreditCard className="w-3 h-3" /> Payment Summary
+                                <CreditCard className="w-3 h-3" /> Resumo do Pagamento
                               </h5>
                               <div className="space-y-2 text-sm">
                                 <div className="flex justify-between text-zinc-400">
@@ -236,11 +236,11 @@ const Orders = () => {
                                   <span className="font-mono">{CURRENCY}{(order.totalAmount - (order.totalAmount / (1 + TAX_RATE))).toFixed(2)}</span>
                                 </div>
                                 <div className="flex justify-between text-zinc-400">
-                                  <span>Shipping</span>
-                                  <span className="text-white text-xs uppercase font-bold">Free</span>
+                                  <span>Entrega</span>
+                                  <span className="text-white text-xs uppercase font-bold">Grátis</span>
                                 </div>
                                 <div className="border-t border-dashed border-zinc-800 pt-2 mt-2 flex justify-between items-center">
-                                  <span className="font-bold text-white">Total Paid</span>
+                                  <span className="font-bold text-white">Total Pago</span>
                                   <span className="font-mono text-lg text-white font-bold">{CURRENCY}{order.totalAmount.toFixed(2)}</span>
                                 </div>
                               </div>

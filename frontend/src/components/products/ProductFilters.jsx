@@ -2,12 +2,12 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 
 const ProductFilters = ({ filters, onFilterChange }) => {
-  const categories = ['Men', 'Women', 'Graphic', 'Plain', 'Premium'];
+  const categories = ['Clássica', 'Estampada', 'Oversized', 'Vintage', 'Premium', 'Esportiva'];
   const priceRanges = [
-    { label: 'Under 50', value: '0-50' },
+    { label: 'Até 50', value: '0-50' },
     { label: '50 - 100', value: '50-100' },
     { label: '100 - 250', value: '100-250' },
-    { label: 'Over 250', value: '250+' }
+    { label: 'Acima de 250', value: '250+' }
   ];
 
   const handleFilterChange = (key, value) => {
@@ -23,13 +23,13 @@ const ProductFilters = ({ filters, onFilterChange }) => {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex justify-between items-baseline border-b border-white/10 pb-4">
-        <h3 className="text-lg font-bold text-white tracking-tight">Filter By</h3>
+        <h3 className="text-lg font-bold text-white tracking-tight">Filtrar Por</h3>
       </div>
 
       {/* Categories Section */}
       <div>
         <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">
-          Categories
+          Categorias
         </h4>
         <div className="space-y-2">
           {categories.map((category) => {
@@ -69,7 +69,7 @@ const ProductFilters = ({ filters, onFilterChange }) => {
       {/* Price Range Section */}
       <div>
         <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">
-          Price Range
+          Faixa de Preço
         </h4>
         <div className="space-y-2">
           {priceRanges.map((range) => {
@@ -111,7 +111,7 @@ const ProductFilters = ({ filters, onFilterChange }) => {
       {(filters.category || filters.priceRange) && (
         <div className="pt-4 border-t border-white/10">
           <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">
-            Active Filters
+            Filtros Ativos
           </h4>
           <div className="flex flex-wrap gap-2">
             {filters.category && (

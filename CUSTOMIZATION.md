@@ -25,8 +25,8 @@
 
 ## 3. Catálogo
 
-- Produtos de demonstração neutros: rode a mutação **`seed:seedDemoProducts`** no dashboard do Convex (insere 4 itens "Demo Item" apenas quando a tabela está vazia).
-- Crie/edite/exclua produtos pelo painel admin (`/admin/dashboard`) — as categorias são livres (`General`, `Premium`, …).
+- Catálogo de demonstração (camisas personalizadas): rode a mutação **`seed:seedDemoProducts`** no dashboard do Convex (ou `npx convex run seed:seedDemoProducts`) — ela substitui o catálogo atual por 10 modelos de camisa com fotos únicas (use apenas em dev/staging).
+- Crie/edite/exclua produtos pelo painel admin (`/admin/dashboard`) — as categorias padrão do seed são `Clássica`, `Estampada`, `Oversized`, `Vintage`, `Premium`, `Esportiva` (sincronizadas com `ProductFilters.jsx`).
 - Filtros de preço da vitrine → `src/components/products/ProductFilters.jsx` (faixas em unidades da moeda configurada).
 
 ## 4. Banco Convex

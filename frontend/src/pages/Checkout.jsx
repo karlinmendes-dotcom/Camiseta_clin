@@ -61,7 +61,7 @@ const Checkout = () => {
 
     try {
       await createOrder({
-        token,
+        token: token ?? '',
         items: checkoutItems.map((item) => ({
           productId: item.product._id,
           quantity: item.quantity,
@@ -109,15 +109,15 @@ const Checkout = () => {
           <div className="w-24 h-24 bg-zinc-900 border border-zinc-800 mx-auto mb-8 flex items-center justify-center">
             <ShoppingBag className="w-8 h-8 text-zinc-400" />
           </div>
-          <h2 className="text-4xl font-black uppercase tracking-tighter text-white mb-4">Cart Void</h2>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-white mb-4">Carrinho Vazio</h2>
           <p className="text-zinc-500 font-mono text-sm mb-10">
-            // SYSTEM_STATUS: NO_ITEMS_DETECTED
+            // STATUS_DO_SISTEMA: NENHUM_ITEM_DETECTADO
           </p>
           <button
             onClick={() => navigate('/products')}
             className="group bg-white text-black px-8 py-4 font-bold uppercase tracking-wider hover:bg-zinc-200 transition-all flex items-center gap-3 mx-auto"
           >
-            Start Shopping
+            Começar a Comprar
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
         </motion.div>
@@ -133,7 +133,7 @@ const Checkout = () => {
         <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Secure Checkout</span>
+            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Checkout Seguro</span>
           </div>
           <Lock className="w-4 h-4 text-zinc-500" />
         </div>
@@ -154,11 +154,11 @@ const Checkout = () => {
               >
                 <h2 className={sectionHeader}>
                   <span className={sectionNumber}>01.</span>
-                  IDENTITY
+                  IDENTIDADE
                 </h2>
                 <div className="grid gap-8">
                   <div className="relative group">
-                    <label className={labelBase}>Email Address</label>
+                    <label className={labelBase}>E-mail</label>
                     <input
                       type="email"
                       name="email"
@@ -184,13 +184,13 @@ const Checkout = () => {
               >
                 <h2 className={sectionHeader}>
                   <span className={sectionNumber}>02.</span>
-                  LOGISTICS
+                  LOGÍSTICA
                 </h2>
 
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
-                      <label className={labelBase}>First Name</label>
+                      <label className={labelBase}>Nome</label>
                       <input
                         type="text"
                         name="firstName"
@@ -201,7 +201,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                      <label className={labelBase}>Last Name</label>
+                      <label className={labelBase}>Sobrenome</label>
                       <input
                         type="text"
                         name="lastName"
@@ -214,7 +214,7 @@ const Checkout = () => {
                   </div>
 
                   <div>
-                    <label className={labelBase}>Destination Address</label>
+                    <label className={labelBase}>Endereço de Entrega</label>
                     <input
                       type="text"
                       name="address"
@@ -227,7 +227,7 @@ const Checkout = () => {
 
                   <div className="grid grid-cols-2 sm:grid-cols-6 gap-8">
                     <div className="sm:col-span-2">
-                      <label className={labelBase}>City</label>
+                      <label className={labelBase}>Cidade</label>
                       <input
                         type="text"
                         name="city"
@@ -238,7 +238,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className={labelBase}>State / Prov</label>
+                      <label className={labelBase}>Estado</label>
                       <input
                         type="text"
                         name="state"
@@ -249,7 +249,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className={labelBase}>Postal Code</label>
+                      <label className={labelBase}>CEP</label>
                       <input
                         type="text"
                         name="zipCode"
@@ -262,7 +262,7 @@ const Checkout = () => {
                   </div>
 
                   <div className="relative">
-                    <label className={labelBase}>Region</label>
+                    <label className={labelBase}>Região</label>
                     <select
                       name="country"
                       value={formData.country}
@@ -289,7 +289,7 @@ const Checkout = () => {
               >
                 <h2 className={sectionHeader}>
                   <span className={sectionNumber}>03.</span>
-                  TRANSACTION
+                  TRANSAÇÃO
                 </h2>
 
                 <div className="p-1 border border-zinc-800 bg-zinc-900/20 mb-8">
@@ -304,7 +304,7 @@ const Checkout = () => {
 
                     <div className="space-y-6">
                       <div>
-                        <label className={labelBase}>Card Number</label>
+                        <label className={labelBase}>Número do Cartão</label>
                         <input
                           type="text"
                           name="cardNumber"
@@ -318,7 +318,7 @@ const Checkout = () => {
 
                       <div className="grid grid-cols-2 gap-8">
                         <div>
-                          <label className={labelBase}>Exp. Date</label>
+                          <label className={labelBase}>Validade</label>
                           <input
                             type="text"
                             name="expiryDate"
@@ -346,8 +346,7 @@ const Checkout = () => {
                         </div>
                       </div>
 
-                      <div>
-                        <label className={labelBase}>Cardholder Name</label>
+                      <div>                          <label className={labelBase}>Nome no Cartão</label>
                         <input
                           type="text"
                           name="nameOnCard"
@@ -376,7 +375,7 @@ const Checkout = () => {
 
                 <div className="flex justify-between items-start mb-8 pb-8 border-b border-black/10 border-dashed">
                   <div>
-                    <h3 className="font-black text-2xl uppercase tracking-tighter mb-1">Invoice</h3>
+                    <h3 className="font-black text-2xl uppercase tracking-tighter mb-1">Fatura</h3>
                     <p className="font-mono text-xs text-zinc-500">ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
                   </div>
                   <div className="text-right">
@@ -392,7 +391,7 @@ const Checkout = () => {
                         <span className="font-mono text-xs text-zinc-400 pt-1">x{item.quantity}</span>
                         <div>
                           <p className="font-bold text-sm uppercase leading-tight">{item.product.name}</p>
-                          <p className="text-xs text-zinc-500 font-mono mt-1">SIZE: {item.size}</p>
+                          <p className="text-xs text-zinc-500 font-mono mt-1">TAMANHO: {item.size}</p>
                         </div>
                       </div>
                       <p className="font-mono text-sm font-medium">
@@ -409,18 +408,18 @@ const Checkout = () => {
                     <span>{CURRENCY}{checkoutSubtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">SHIPPING</span>
-                    <span className="uppercase">Free</span>
+                    <span className="text-zinc-500">ENTREGA</span>
+                    <span className="uppercase">Grátis</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">TAX ({(TAX_RATE * 100).toFixed(0)}%)</span>
+                    <span className="text-zinc-500">IMPOSTO ({(TAX_RATE * 100).toFixed(0)}%)</span>
                     <span>{CURRENCY}{(checkoutSubtotal * TAX_RATE).toFixed(2)}</span>
                   </div>
                 </div>
 
                 <div className="border-t-2 border-black mt-6 pt-4 mb-8">
                   <div className="flex justify-between items-end">
-                    <span className="font-black text-xl uppercase tracking-tighter">Total Due</span>
+                    <span className="font-black text-xl uppercase tracking-tighter">Total a Pagar</span>
                     <span className="font-mono text-3xl font-bold">
                       {CURRENCY}{(checkoutSubtotal * (1 + TAX_RATE)).toFixed(2)}
                     </span>
@@ -437,14 +436,14 @@ const Checkout = () => {
                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
-                      Confirm Payment <ArrowRight className="w-4 h-4" />
+                      Confirmar Pagamento <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>
 
                 <div className="mt-6 flex items-center gap-3 justify-center text-zinc-400">
                   <ShieldCheck className="w-4 h-4" />
-                  <span className="text-[10px] uppercase tracking-widest font-medium">Encrypted Transaction</span>
+                  <span className="text-[10px] uppercase tracking-widest font-medium">Transação Criptografada</span>
                 </div>
 
               </motion.div>

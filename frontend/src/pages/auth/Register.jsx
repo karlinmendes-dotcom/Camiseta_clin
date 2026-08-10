@@ -33,11 +33,11 @@ const Register = () => {
 
   const validatePassword = () => {
     if (formData.password !== formData.confirmPassword) {
-      setPasswordError('PASSWORDS_DO_NOT_MATCH');
+      setPasswordError('AS_SENHAS_NAO_COINCIDEM');
       return false;
     }
     if (formData.password.length < 6) {
-      setPasswordError('PASSWORD_TOO_SHORT (MIN 6 CHARS)');
+      setPasswordError('SENHA_CURTA_DEMAIS (MIN 6 CARACTERES)');
       return false;
     }
     setPasswordError('');
@@ -80,10 +80,10 @@ const Register = () => {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-2 h-2 bg-purple-500 animate-pulse"></div>
-              <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">New_User_Protocol</span>
+              <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Protocolo_Novo_Usuario</span>
             </div>
             <h1 className="text-5xl font-black text-white uppercase tracking-tighter leading-[0.9]">
-              Join<br />System
+              Crie<br />Sua Conta
             </h1>
           </div>
 
@@ -92,7 +92,7 @@ const Register = () => {
             <div className="mb-8 border-l-2 border-red-500 bg-red-900/20 p-4 flex items-start gap-3 animate-in fade-in slide-in-from-left-2">
               <ShieldAlert className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Validation Error</p>
+                <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Erro de Validação</p>
                 <p className="text-xs text-red-300 font-mono">{error || passwordError}</p>
               </div>
             </div>
@@ -103,7 +103,7 @@ const Register = () => {
             {/* Name Field */}
             <div className="group/field">
               <label htmlFor="name" className={labelClass}>
-                Full Name
+                Nome Completo
               </label>
               <input
                 id="name"
@@ -111,7 +111,7 @@ const Register = () => {
                 type="text"
                 required
                 className={inputClass}
-                placeholder="ENTER NAME"
+                placeholder="DIGITE O NOME"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -120,7 +120,7 @@ const Register = () => {
             {/* Email Field */}
             <div className="group/field">
               <label htmlFor="email" className={labelClass}>
-                Email
+                E-mail
               </label>
               <input
                 id="email"
@@ -138,14 +138,14 @@ const Register = () => {
             <div className="group/field">
               <div className="flex justify-between items-end mb-1">
                  <label htmlFor="password" className={labelClass}>
-                   Set Security Key
+                   Defina a Senha
                  </label>
                  <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="text-[9px] font-mono text-zinc-500 hover:text-white uppercase tracking-wider transition-colors"
                   >
-                    {showPassword ? '[ HIDE ]' : '[ SHOW ]'}
+                    {showPassword ? '[ OCULTAR ]' : '[ MOSTRAR ]'}
                   </button>
               </div>
               <input
@@ -154,7 +154,7 @@ const Register = () => {
                 type={showPassword ? "text" : "password"}
                 required
                 className={inputClass}
-                placeholder="MIN 6 CHARACTERS"
+                placeholder="MÍNIMO 6 CARACTERES"
                 value={formData.password}
                 onChange={handleChange}
               />
@@ -163,7 +163,7 @@ const Register = () => {
             {/* Confirm Password Field */}
             <div className="group/field">
               <label htmlFor="confirmPassword" className={labelClass}>
-                Verify Security Key
+                Confirme a Senha
               </label>
               <div className="relative">
                 <input
@@ -172,7 +172,7 @@ const Register = () => {
                   type={showPassword ? "text" : "password"}
                   required
                   className={inputClass}
-                  placeholder="REPEAT PASSWORD"
+                  placeholder="REPITA A SENHA"
                   value={formData.confirmPassword}
                   onChange={handleChange}
                 />
@@ -195,21 +195,30 @@ const Register = () => {
                   <span className="w-4 h-4 border-2 border-zinc-400 border-t-black rounded-full animate-spin" />
                 ) : (
                   <>
-                    Initialize Account <ArrowRight className="w-4 h-4" />
+                    Criar Conta <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </span>
+            </button>
+
+            {/* Demo access — no login required */}
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="w-full border border-zinc-700 text-zinc-400 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 mt-4"
+            >
+              Explorar sem Login (Demo)
             </button>
           </form>
 
           {/* Footer */}
           <div className="mt-10 pt-6 border-t border-white/10 flex justify-between items-center">
-            <span className="text-zinc-600 text-[10px] font-mono uppercase">Existing User?</span>
+            <span className="text-zinc-600 text-[10px] font-mono uppercase">Já tem conta?</span>
             <Link 
               to="/login" 
               className="text-white font-bold uppercase tracking-wider text-xs border-b border-transparent hover:border-white transition-all pb-0.5"
             >
-              Access Login
+              Fazer Login
             </Link>
           </div>
         </div>
