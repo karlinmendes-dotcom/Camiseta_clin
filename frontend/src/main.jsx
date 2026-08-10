@@ -6,7 +6,27 @@ import App from './App.jsx'
 
 // Convex connection URL. It is written to frontend/.env.local automatically by
 // `convex dev` (or injected by the hosting platform) as VITE_CONVEX_URL.
-const convexUrl = import.meta.env.VITE_CONVEX_URL
+const configuredUrl = import.meta.env.VITE_CONVEX_URL
+
+// The local Convex backend (`http://127.0.0.1:3210`, written by `convex dev`)
+// is only reachable from inside this sandbox. When a visitor opens the preview
+// through Freebuff, `127.0.0.1` points at their own device and every query
+// would hang forever. In that case, connect to the SAME origin that served the
+// page: the preview host proxies to the sandbox, and Vite forwards `/api`
+// (HTTP + WebSocket) to the local Convex backend (see vite.config.js).
+// Cloud deployments (https://*.convex.cloud) are used as-is.
+function resolveConvexUrl() {
+  const localBackend =
+    typeof window !== 'undefined' &&
+    configuredUrl &&
+    /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(configuredUrl)
+  if (localBackend) {
+    return window.location.origin
+  }
+  return configuredUrl
+}
+
+const convexUrl = resolveConvexUrl()
 const convex = convexUrl ? new ConvexReactClient(convexUrl) : null
 
 function Root() {
