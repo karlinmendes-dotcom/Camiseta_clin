@@ -1,7 +1,26 @@
-backend/node_modules
-frontend/node_modules
+# Dependencies
+node_modules/
 
-backend/.env
-frontend/.env
+# Build output
+dist/
+build/
+*.tsbuildinfo
 
-Enhancement.txt
+# Environment files (secrets never committed)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Convex local deployment artifacts
+.convex/

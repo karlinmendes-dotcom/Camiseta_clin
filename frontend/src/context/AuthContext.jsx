@@ -1,140 +1,153 @@
-  import { createContext, useContext, useReducer, useEffect, useState } from 'react';
-  import { toast } from 'react-hot-toast';
-  import api from '../config/axios';
+import { createContext, useContext, useReducer, useEffect, useState } from 'react'
+import { toast } from 'react-hot-toast'
+import { useMutation, useQuery } from 'convex/react'
+import { api } from '../../convex/_generated/api'
 
-  const AuthContext = createContext();
+const AuthContext = createContext()
 
-  const authReducer = (state, action) => {
-    switch (action.type) {
-      case 'LOGIN_START':
-        return { ...state, loading: true, error: null };
-      case 'LOGIN_SUCCESS':
-        return {
-          ...state,
-          loading: false,
-          user: action.payload.user,
-          token: action.payload.token,
-          error: null,
-        };
-      case 'LOGIN_FAILURE':
-        return { ...state, loading: false, error: action.payload };
-      case 'LOGOUT':
-        return { ...state, user: null, token: null };
-      case 'CLEAR_ERROR':
-        return { ...state, error: null };
-      case 'UPDATE_USER':
-        return { ...state, user: action.payload };
-      case 'SET_TOKEN':
-        return { ...state, token: action.payload };
-      default:
-        return state;
-    }
-  };
+const authReducer = (state, action) => {
+  switch (action.type) {
+    case 'LOGIN_START':
+      return { ...state, loading: true, error: null }
+    case 'LOGIN_SUCCESS':
+      return {
+        ...state,
+        loading: false,
+        user: action.payload.user,
+        token: action.payload.token,
+        error: null,
+      }
+    case 'LOGIN_FAILURE':
+      return { ...state, loading: false, error: action.payload }
+    case 'LOGOUT':
+      return { ...state, user: null, token: null }
+    case 'CLEAR_ERROR':
+      return { ...state, error: null }
+    case 'UPDATE_USER':
+      return { ...state, user: action.payload }
+    default:
+      return state
+  }
+}
 
-  export const AuthProvider = ({ children }) => {
-    const [state, dispatch] = useReducer(authReducer, {
-      user: JSON.parse(localStorage.getItem('user')) || null,
+const readStoredSession = () => {
+  try {
+    return {
+      user: JSON.parse(localStorage.getItem('user') || 'null'),
       token: localStorage.getItem('token') || null,
-      loading: false,
-      error: null,
-    });
+    }
+  } catch {
+    return { user: null, token: null }
+  }
+}
 
-    const [isAuthReady, setIsAuthReady] = useState(false); // NEW
+export const AuthProvider = ({ children }) => {
+  const initial = readStoredSession()
+  const [state, dispatch] = useReducer(authReducer, {
+    user: initial.user,
+    token: initial.token,
+    loading: false,
+    error: null,
+  })
+  const [isAuthReady, setIsAuthReady] = useState(false)
 
-    useEffect(() => {
-      const token = localStorage.getItem('token');
-      if (token) {
-        verifyToken(token).finally(() => setIsAuthReady(true));
-      } else {
-        setIsAuthReady(true);
-      }
-    }, [state.token]);
+  const registerMutation = useMutation(api.auth.register)
+  const loginMutation = useMutation(api.auth.login)
+  const adminLoginMutation = useMutation(api.auth.adminLogin)
+  const logoutMutation = useMutation(api.auth.logout)
 
-    const verifyToken = async (token) => {
-      try {
-        const res = await api.get('/api/auth/verify', {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        dispatch({
-          type: 'LOGIN_SUCCESS',
-          payload: { user: res.data.user, token },
-        });
-        localStorage.setItem('user', JSON.stringify(res.data.user));
-      } catch (err) {
-        console.error('Token verification failed:', err);
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        dispatch({ type: 'LOGOUT' });
-      }
-    };
+  // Verify the stored token against Convex on load and whenever it changes.
+  const session = useQuery(
+    api.auth.getSession,
+    state.token ? { token: state.token } : 'skip'
+  )
 
-    // Login function supports admin login
-    const login = async (email, password, isAdmin = false) => {
-      dispatch({ type: 'LOGIN_START' });
-      try {
-        const endpoint = isAdmin ? '/api/admin/auth/login' : '/api/auth/login';
-        const res = await api.post(endpoint, { email, password });
-        const { token, user } = res.data;
+  useEffect(() => {
+    if (!state.token) {
+      setIsAuthReady(true)
+      return
+    }
+    if (session === undefined) return // query still loading
+    setIsAuthReady(true)
+    if (session && session.user) {
+      localStorage.setItem('user', JSON.stringify(session.user))
+      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: session.user, token: state.token } })
+    } else {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      dispatch({ type: 'LOGOUT' })
+    }
+  }, [state.token, session])
 
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(user));
+  const login = async (email, password, isAdmin = false) => {
+    dispatch({ type: 'LOGIN_START' })
+    try {
+      const fn = isAdmin ? adminLoginMutation : loginMutation
+      const result = await fn({ email, password })
+      localStorage.setItem('token', result.token)
+      localStorage.setItem('user', JSON.stringify(result.user))
+      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: result.user, token: result.token } })
+      toast.success(isAdmin ? 'Admin access granted' : 'Login successful!')
+      return result.user
+    } catch (err) {
+      const message = err?.data?.message || 'Login failed'
+      dispatch({ type: 'LOGIN_FAILURE', payload: message })
+      toast.error(message)
+      throw err
+    }
+  }
 
-        dispatch({ type: 'LOGIN_SUCCESS', payload: { user, token } });
-        toast.success('Login successful!');
-      } catch (err) {
-        const message = err.response?.data?.msg || 'Login failed';
-        dispatch({ type: 'LOGIN_FAILURE', payload: message });
-        toast.error(message);
-      }
-    };
+  const register = async (name, email, password) => {
+    dispatch({ type: 'LOGIN_START' })
+    try {
+      const result = await registerMutation({ name, email, password })
+      localStorage.setItem('token', result.token)
+      localStorage.setItem('user', JSON.stringify(result.user))
+      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: result.user, token: result.token } })
+      toast.success('Registration successful!')
+      return result.user
+    } catch (err) {
+      const message = err?.data?.message || 'Registration failed'
+      dispatch({ type: 'LOGIN_FAILURE', payload: message })
+      toast.error(message)
+      throw err
+    }
+  }
 
-    const register = async (name, email, password) => {
-      dispatch({ type: 'LOGIN_START' });
-      try {
-        const res = await api.post('/api/auth/register', { name, email, password });
-        const { token, user } = res.data;
+  const logout = async () => {
+    try {
+      if (state.token) await logoutMutation({ token: state.token })
+    } catch {
+      // best effort — session token will expire anyway
+    }
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    dispatch({ type: 'LOGOUT' })
+    toast.success('Logged out successfully')
+  }
 
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(user));
+  const clearError = () => dispatch({ type: 'CLEAR_ERROR' })
 
-        dispatch({ type: 'LOGIN_SUCCESS', payload: { user, token } });
-        toast.success('Registration successful!');
-      } catch (err) {
-        const message = err.response?.data?.msg || 'Registration failed';
-        dispatch({ type: 'LOGIN_FAILURE', payload: message });
-        toast.error(message);
-      }
-    };
+  const updateUser = (userData) => {
+    dispatch({ type: 'UPDATE_USER', payload: userData })
+    localStorage.setItem('user', JSON.stringify(userData))
+  }
 
-    const logout = () => {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      dispatch({ type: 'LOGOUT' });
-      toast.success('Logged out successfully');
-    };
+  return (
+    <AuthContext.Provider
+      value={{
+        ...state,
+        login,
+        register,
+        logout,
+        clearError,
+        updateUser,
+        isAuthReady,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  )
+}
 
-    const clearError = () => dispatch({ type: 'CLEAR_ERROR' });
-
-    const updateUser = (userData) => {
-      dispatch({ type: 'UPDATE_USER', payload: userData });
-      localStorage.setItem('user', JSON.stringify(userData));
-    };
-
-    return (
-      <AuthContext.Provider
-        value={{
-          ...state,
-          login,
-          register,
-          logout,
-          clearError,
-          updateUser,
-          isAuthReady, // NEW
-        }}
-      >
-        {children}
-      </AuthContext.Provider>
-    );
-  };
-
-  export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext)

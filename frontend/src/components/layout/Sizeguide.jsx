@@ -95,7 +95,7 @@ const Sizeguide = () => {
                     <div className="absolute top-0 left-0 bottom-0 w-2/3 bg-gradient-to-r from-zinc-600 to-white rounded-full" />
                   </div>
                   <p className="text-sm text-zinc-400 leading-relaxed pt-2">
-                    Our cuts are designed with a slightly dropped shoulder and a boxy torso. 
+                    Measurements are indicative — always check each product's listing.
                   </p>
                 </div>
 
@@ -103,10 +103,9 @@ const Sizeguide = () => {
                   <div className="flex items-start gap-3">
                     <Info className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                     <p className="text-sm text-zinc-400">
-                      <strong className="text-white block mb-1">Model Reference</strong>
-                      Height: 6'0" (183cm)<br/>
-                      Weight: 175lbs<br/>
-                      Wears: Size <span className="text-white font-bold">Medium</span>
+                      <strong className="text-white block mb-1">Fit Reference</strong>
+                      All measurements are taken flat.<br/>
+                      When in doubt, size up.
                     </p>
                   </div>
                 </div>
@@ -117,9 +116,9 @@ const Sizeguide = () => {
                 <h3 className="font-bold text-white pl-2">Quick Tips</h3>
                 <ul className="space-y-3">
                   {[
-                    "Size down for a standard/slim fit",
-                    "Wash cold, hang dry to maintain size",
-                    "Measurements are taken flat"
+                    "Measurements are taken flat",
+                    "Check the care guide for cleaning",
+                    "When in doubt, size up"
                   ].map((tip, i) => (
                     <li key={i} className="flex items-center gap-3 text-zinc-400 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-zinc-600" />
@@ -190,7 +189,7 @@ const Sizeguide = () => {
                 </div>
                 
                 <p className="mt-4 text-xs text-zinc-500 text-right">
-                  * Tolerance +/- 0.5 inches due to garment dyeing process.
+                  * Tolerance +/- 0.5 inches.
                 </p>
               </motion.div>
 

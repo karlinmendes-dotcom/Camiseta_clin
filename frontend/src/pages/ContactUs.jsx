@@ -49,7 +49,7 @@ const ContactUs = () => {
               GET IN TOUCH
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              Questions about your order, collaborations, or just want to say hi? We're here.
+              Questions, feedback, or just want to say hi? We're here.
             </p>
           </motion.div>
         </div>
@@ -71,18 +71,19 @@ const ContactUs = () => {
                 Contact Information
               </h2>
               <p className="text-zinc-400 leading-relaxed mb-8">
-                Our support team is available Monday through Friday, 9am to 6pm IST. 
+                Our support team is available Monday through Friday, 9am to 6pm.
                 We aim to respond to all inquiries within 24 hours.
               </p>
 
               <div className="space-y-6">
+                {/* CUSTOMIZE: contact details */}
                 <div className="flex items-start gap-4 group">
                   <div className="w-12 h-12 bg-zinc-900 rounded-xl flex items-center justify-center border border-zinc-800 group-hover:border-white transition-colors">
                     <MapPin className="h-5 w-5 text-white" />
                   </div>
                   <div>
                     <h3 className="font-bold text-white">Headquarters</h3>
-                    <p className="text-zinc-500 text-sm mt-1">TShirtStore HQ, Pune, Maharashtra, India</p>
+                    <p className="text-zinc-500 text-sm mt-1">Your Headquarters</p>
                   </div>
                 </div>
 
@@ -92,7 +93,7 @@ const ContactUs = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-white">Phone</h3>
-                    <p className="text-zinc-500 text-sm mt-1">+91 1234 5678</p>
+                    <p className="text-zinc-500 text-sm mt-1">+00 0000 000000</p>
                   </div>
                 </div>
 
@@ -102,21 +103,15 @@ const ContactUs = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-white">Email</h3>
-                    <p className="text-zinc-500 text-sm mt-1">sahiljadhav1617@gmail.com</p>
+                    <p className="text-zinc-500 text-sm mt-1">hello@example.com</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Map */}
-            <div className="rounded-2xl overflow-hidden border border-zinc-800 h-64 relative group">
-              <div className="absolute inset-0 bg-zinc-900/20 pointer-events-none z-10 group-hover:bg-transparent transition-colors" />
-              <iframe
-                title="Google Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.780883414631!2d73.856743!3d18.520430!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c06b9b44d1ff%3A0x33df98f9df3e95d0!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
-                className="w-full h-full transition-all duration-500 invert-[.1]"
-                loading="lazy"
-              ></iframe>
+            {/* Map — CUSTOMIZE: replace with your own embed or remove */}
+            <div className="rounded-2xl overflow-hidden border border-zinc-800 h-64 relative group bg-zinc-900 flex items-center justify-center">
+              <MapPin className="w-8 h-8 text-zinc-600" />
             </div>
           </motion.div>
 
@@ -145,7 +140,7 @@ const ContactUs = () => {
                   value={formData.name}
                   onChange={handleChange}
                   className={inputClasses}
-                  placeholder="Sahil Jadhav"
+                  placeholder="Your Name"
                 />
               </div>
 
@@ -159,7 +154,7 @@ const ContactUs = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className={inputClasses}
-                  placeholder="sahiljadhav@example.com"
+                  placeholder="you@example.com"
                 />
               </div>
 

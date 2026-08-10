@@ -1,34 +1,31 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  CreditCard, 
-  Lock, 
-  ShieldCheck, 
-  MapPin, 
-  User, 
-  ShoppingBag, 
+import {
+  CreditCard,
+  Lock,
+  ShieldCheck,
+  MapPin,
+  User,
+  ShoppingBag,
   ArrowRight,
 } from 'lucide-react';
+import { useMutation } from 'convex/react';
+import { api } from '../../convex/_generated/api';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import api from '../config/axios';
+import { CURRENCY, TAX_RATE } from '../config/constants';
 
 const Checkout = () => {
-  const { items, getCartTotal, clearCart } = useCart();
-  const { user } = useAuth();
+  const { items, clearCart } = useCart();
+  const { token } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const buyNow = location.state?.buyNow;
+  const createOrder = useMutation(api.orders.create);
 
   const checkoutItems = buyNow
-    ? [
-        {
-          product: buyNow.product,
-          quantity: buyNow.quantity,
-          size: buyNow.size,
-        },
-      ]
+    ? [{ product: buyNow.product, quantity: buyNow.quantity, size: buyNow.size }]
     : items;
 
   const checkoutSubtotal = checkoutItems.reduce(
@@ -37,7 +34,7 @@ const Checkout = () => {
   );
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    email: user?.email || '',
+    email: '',
     firstName: '',
     lastName: '',
     address: '',
@@ -63,25 +60,24 @@ const Checkout = () => {
     setLoading(true);
 
     try {
-      const orderData = {
+      await createOrder({
+        token,
         items: checkoutItems.map((item) => ({
-          product: item.product._id,
+          productId: item.product._id,
           quantity: item.quantity,
           price: item.product.price,
           size: item.size,
         })),
-        totalAmount: checkoutSubtotal * 1.08,
+        totalAmount: checkoutSubtotal * (1 + TAX_RATE),
         shippingAddress: {
-          name: `${formData.firstName} ${formData.lastName}`,
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
           address: formData.address,
           city: formData.city,
           state: formData.state,
           zipCode: formData.zipCode,
           country: formData.country,
         },
-      };
-
-      await api.post('/api/orders', orderData);
+      });
       if (!buyNow) {
         clearCart();
       }
@@ -94,7 +90,6 @@ const Checkout = () => {
   };
 
   // --- STYLES ---
-  // Brutalist Input Style: Sharp edges, high contrast, mono-accent
   const inputBase = "w-full bg-transparent border-b border-zinc-800 px-0 py-4 text-white placeholder-zinc-600 focus:border-white focus:ring-0 transition-colors duration-300 outline-none rounded-none";
   const labelBase = "text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold mb-1 block";
   const sectionHeader = "text-3xl font-bold tracking-tighter text-white mb-8 flex items-baseline gap-4";
@@ -104,10 +99,9 @@ const Checkout = () => {
   if (!buyNow && items.length === 0) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-6 relative overflow-hidden">
-        {/* Background Noise Texture */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="max-w-md w-full text-center relative z-10"
@@ -123,7 +117,7 @@ const Checkout = () => {
             onClick={() => navigate('/products')}
             className="group bg-white text-black px-8 py-4 font-bold uppercase tracking-wider hover:bg-zinc-200 transition-all flex items-center gap-3 mx-auto"
           >
-            Initialize Shopping
+            Start Shopping
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
         </motion.div>
@@ -133,13 +127,13 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans pb-24">
-      
+
       {/* Top Bar */}
       <header className="border-b border-zinc-900 bg-black/50 backdrop-blur-md">
         <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-             <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-             <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Secure Checkout_v2.0</span>
+            <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">Secure Checkout</span>
           </div>
           <Lock className="w-4 h-4 text-zinc-500" />
         </div>
@@ -147,13 +141,13 @@ const Checkout = () => {
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-          
+
           {/* --- LEFT COLUMN: FORMS --- */}
           <div className="lg:col-span-7 space-y-20">
             <form id="checkout-form" onSubmit={handleSubmit}>
-              
+
               {/* 01. CONTACT */}
-              <motion.section 
+              <motion.section
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 className="relative"
@@ -182,7 +176,7 @@ const Checkout = () => {
               </motion.section>
 
               {/* 02. SHIPPING */}
-              <motion.section 
+              <motion.section
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
@@ -192,12 +186,12 @@ const Checkout = () => {
                   <span className={sectionNumber}>02.</span>
                   LOGISTICS
                 </h2>
-                
+
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
-                       <label className={labelBase}>First Name</label>
-                       <input
+                      <label className={labelBase}>First Name</label>
+                      <input
                         type="text"
                         name="firstName"
                         value={formData.firstName}
@@ -207,8 +201,8 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                       <label className={labelBase}>Last Name</label>
-                       <input
+                      <label className={labelBase}>Last Name</label>
+                      <input
                         type="text"
                         name="lastName"
                         value={formData.lastName}
@@ -220,8 +214,8 @@ const Checkout = () => {
                   </div>
 
                   <div>
-                     <label className={labelBase}>Destination Address</label>
-                     <input
+                    <label className={labelBase}>Destination Address</label>
+                    <input
                       type="text"
                       name="address"
                       value={formData.address}
@@ -278,7 +272,8 @@ const Checkout = () => {
                       <option className="bg-zinc-900" value="United States">United States</option>
                       <option className="bg-zinc-900" value="United Kingdom">United Kingdom</option>
                       <option className="bg-zinc-900" value="Canada">Canada</option>
-                      <option className="bg-zinc-900" value="India">India</option>
+                      <option className="bg-zinc-900" value="Australia">Australia</option>
+                      <option className="bg-zinc-900" value="Other">Other</option>
                     </select>
                     <MapPin className="absolute right-0 bottom-4 w-4 h-4 text-zinc-600 pointer-events-none" />
                   </div>
@@ -286,7 +281,7 @@ const Checkout = () => {
               </motion.section>
 
               {/* 03. PAYMENT */}
-              <motion.section 
+              <motion.section
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
@@ -306,7 +301,7 @@ const Checkout = () => {
                         <div className="w-8 h-5 bg-zinc-800/50 rounded-sm"></div>
                       </div>
                     </div>
-                    
+
                     <div className="space-y-6">
                       <div>
                         <label className={labelBase}>Card Number</label>
@@ -350,7 +345,7 @@ const Checkout = () => {
                           </div>
                         </div>
                       </div>
-                      
+
                       <div>
                         <label className={labelBase}>Cardholder Name</label>
                         <input
@@ -372,12 +367,11 @@ const Checkout = () => {
           {/* --- RIGHT COLUMN: SUMMARY --- */}
           <div className="lg:col-span-5 relative">
             <div className="sticky top-24">
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="bg-white text-black p-6 sm:p-8 relative"
               >
-                {/* Receipt jagged edge visual - using CSS clip-path or SVG */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-zinc-200"></div>
 
                 <div className="flex justify-between items-start mb-8 pb-8 border-b border-black/10 border-dashed">
@@ -386,7 +380,7 @@ const Checkout = () => {
                     <p className="font-mono text-xs text-zinc-500">ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-xs text-zinc-500">{new Date().toLocaleDateString("en-IN")}</p>
+                    <p className="font-mono text-xs text-zinc-500">{new Date().toLocaleDateString()}</p>
                   </div>
                 </div>
 
@@ -402,7 +396,7 @@ const Checkout = () => {
                         </div>
                       </div>
                       <p className="font-mono text-sm font-medium">
-                        ₹{(item.product.price * item.quantity).toFixed(2)}
+                        {CURRENCY}{(item.product.price * item.quantity).toFixed(2)}
                       </p>
                     </div>
                   ))}
@@ -412,15 +406,15 @@ const Checkout = () => {
                 <div className="border-t border-black/10 border-dashed pt-6 space-y-2 font-mono text-sm">
                   <div className="flex justify-between">
                     <span className="text-zinc-500">SUBTOTAL</span>
-                    <span>₹{checkoutSubtotal.toFixed(2)}</span>
+                    <span>{CURRENCY}{checkoutSubtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-zinc-500">SHIPPING</span>
                     <span className="uppercase">Free</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">TAX (8%)</span>
-                    <span>₹{(checkoutSubtotal * 0.08).toFixed(2)}</span>
+                    <span className="text-zinc-500">TAX ({(TAX_RATE * 100).toFixed(0)}%)</span>
+                    <span>{CURRENCY}{(checkoutSubtotal * TAX_RATE).toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -428,7 +422,7 @@ const Checkout = () => {
                   <div className="flex justify-between items-end">
                     <span className="font-black text-xl uppercase tracking-tighter">Total Due</span>
                     <span className="font-mono text-3xl font-bold">
-                      ₹{(checkoutSubtotal * 1.08).toFixed(2)}
+                      {CURRENCY}{(checkoutSubtotal * (1 + TAX_RATE)).toFixed(2)}
                     </span>
                   </div>
                 </div>

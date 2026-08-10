@@ -1,108 +1,90 @@
-# T-Shirt Store Frontend
+# Storefront Frontend
 
-A modern, responsive e-commerce frontend for a t-shirt store built with React and Vite.
+A modern, responsive e-commerce storefront built with React, Vite, Tailwind CSS, and Convex.
+
+This is the **neutral base template** — it contains no brand identity, business content, or
+business-specific data. Use it as a starting point for any new store or catalog project.
+See the root [`PROJECT_RULES.md`](../PROJECT_RULES.md) and [`CUSTOMIZATION.md`](../CUSTOMIZATION.md)
+for how to adapt it.
 
 ## Features
 
-- **User Authentication**: Login and registration with JWT tokens
-- **Product Browsing**: View and filter t-shirts by categories, sizes, and prices
-- **Shopping Cart**: Add/remove items, update quantities
-- **Checkout Process**: Secure order placement
-- **Order History**: View past orders and order details
-- **Admin Dashboard**: Manage products, orders, and users (admin access required)
-- **Responsive Design**: Mobile-first design with Tailwind CSS
-- **Real-time Updates**: Live cart updates and notifications
+- **User Authentication** — email + password with hashed credentials (PBKDF2) and session tokens
+- **Product Browsing** — browse, search, and filter the catalog by category, size, and price
+- **Shopping Cart** — add/remove items and update quantities (guest cart persisted in `localStorage`, synced for signed-in users)
+- **Checkout** — order placement with shipping details
+- **Order History** — view past orders and status
+- **User Profile** — manage account details
+- **Admin Dashboard** — manage products, orders, and users (admin role required)
+- **Responsive Design** — mobile-first, dark visual theme with Tailwind CSS
 
 ## Tech Stack
 
-- **React 19** - UI framework
-- **Vite** - Build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **React Router** - Client-side routing
-- **Axios** - HTTP client for API calls
-- **React Hot Toast** - Notification system
-- **Three.js & Postprocessing** - 3D graphics and effects
-- **Heroicons & Lucide React** - Icon libraries
+- **React 19** — UI framework
+- **Vite** — build tool and development server
+- **Tailwind CSS** — utility-first CSS framework
+- **React Router** — client-side routing
+- **Framer Motion** — animations and transitions
+- **Convex** — backend, database, and real-time data layer (`frontend/convex/`)
+- **React Hot Toast** — notification system
+- **Heroicons & Lucide React** — icon libraries
 
-## Installation
+## Getting Started
 
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file in the frontend directory (copy from `.env` if exists):
-   ```env
-   VITE_API_BASE_URL=http://localhost:5000
-   VITE_APP_NAME=T-Shirt Store
-   ```
-
-## Development
-
-Start the development server:
 ```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+The app will be available at `http://localhost:5173`. `npm run dev` (see
+`scripts/dev.sh`) starts the Convex backend and the Vite dev server together,
+so no separate `convex dev` step is needed.
 
-## Build
+### Convex setup
 
-Build for production:
+The backend lives inside this package under `frontend/convex/` (schema, auth, products,
+cart, orders, admin, and seed functions). On first run, Convex generates
+`src/convex/_generated/` types and writes the deployment URL to `.env.local`
+(`VITE_CONVEX_URL`). No other environment variables are required.
+
+Regenerate types / validate the backend:
+
 ```bash
-npm run build
+npx convex dev --once
 ```
 
-Preview the production build:
-```bash
-npm run preview
-```
+## Scripts
 
-## Linting
-
-Run ESLint to check code quality:
-```bash
-npm run lint
-```
+| Command             | Description                    |
+| ------------------- | ------------------------------ |
+| `npm run dev`       | Start the Vite dev server      |
+| `npm run build`     | Build for production           |
+| `npm run preview`   | Preview the production build   |
+| `npm run lint`      | Run ESLint                     |
 
 ## Project Structure
 
 ```
 frontend/
-├── public/              # Static assets
+├── convex/               # Convex backend (schema + functions)
+├── public/               # Static assets
 ├── src/
-│   ├── assets/         # Images and icons
-│   ├── components/     # Reusable UI components
-│   │   ├── layout/     # Layout components (Navbar, Footer)
-│   │   ├── products/   # Product-related components
-│   │   └── ui/         # Generic UI components
-│   ├── context/        # React context providers
-│   ├── pages/          # Page components
-│   │   ├── admin/      # Admin pages
-│   │   └── auth/       # Authentication pages
-│   ├── config/         # Configuration files
-│   └── main.jsx        # Application entry point
-├── .env                # Environment variables
-├── package.json        # Dependencies and scripts
-└── vite.config.js      # Vite configuration
+│   ├── components/       # Reusable UI components
+│   │   ├── layout/       # Navbar, Footer, legal/support pages
+│   │   └── products/     # Product-related components
+│   ├── config/           # App constants (currency, app name)
+│   ├── context/          # AuthContext, CartContext
+│   ├── pages/            # Page components (incl. admin/)
+│   ├── main.jsx          # Application entry point
+│   └── index.css         # Global styles / theme tokens
+├── .env.local            # VITE_CONVEX_URL (generated by Convex)
+└── package.json
 ```
 
-## API Integration
+## Customizing
 
-The frontend communicates with a backend API running on `http://localhost:5000`. Make sure the backend is running before starting the frontend.
-
-## Contributing
-
-1. Follow the existing code style and structure
-2. Use meaningful commit messages
-3. Test your changes thoroughly
-4. Update documentation as needed
-
-## License
-
-This project is licensed under the MIT License.
+- Brand name, currency, and contact details: `src/config/constants.js`
+- Visual theme: `src/index.css` and Tailwind classes
+- Catalog seed data: `convex/seed.ts`
+- Full guide: [`CUSTOMIZATION.md`](../CUSTOMIZATION.md)

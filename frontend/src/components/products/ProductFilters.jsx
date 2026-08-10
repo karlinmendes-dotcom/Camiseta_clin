@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 const ProductFilters = ({ filters, onFilterChange }) => {
   const categories = ['Men', 'Women', 'Graphic', 'Plain', 'Premium'];
   const priceRanges = [
-    { label: 'Under ₹200', value: '0-200' },
-    { label: '₹200 - ₹300', value: '200-300' },
-    { label: '₹300 - ₹700', value: '300-700' },
-    { label: 'Over ₹700', value: '700+' }
+    { label: 'Under 50', value: '0-50' },
+    { label: '50 - 100', value: '50-100' },
+    { label: '100 - 250', value: '100-250' },
+    { label: 'Over 250', value: '250+' }
   ];
 
   const handleFilterChange = (key, value) => {

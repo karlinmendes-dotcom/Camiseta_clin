@@ -20,17 +20,15 @@ import Journal from './pages/Journal';
 import Orders from './pages/Orders';
 import Privacy from './components/layout/Privacy';
 import Terms from './components/layout/Terms';
-import FabricCare from './components/layout/FabricCare';
+import ProductCare from './components/layout/FabricCare';
 import Sizeguide from './components/layout/Sizeguide';
 import ShippingReturns from './components/layout/ShippingReturns';
-import DebugAuth from './components/DebugAuth';
 import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <DebugAuth/>
         <Router>
           <ScrollToTop />
           {/* 
@@ -56,7 +54,7 @@ function App() {
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
-                <Route path="/fabric-care" element={<FabricCare />} />
+                <Route path="/care" element={<ProductCare />} />
                 <Route path="/size-guide" element={<Sizeguide />} />
                 <Route path="/shipping-returns" element={<ShippingReturns />} />
                 <Route path="/admin/login" element={<AdminLogin />} />

@@ -1,44 +1,28 @@
-import { useState, useEffect } from 'react';
-import { 
-  Package, 
-  Calendar, 
-  MapPin, 
-  Truck, 
-  ArrowRight, 
+import { useState } from 'react';
+import {
+  Package,
+  Truck,
+  ArrowRight,
   ShoppingBag,
   ChevronRight,
   CreditCard,
   Copy
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import api from '../config/axios';
+import { useQuery } from 'convex/react';
+import { api } from '../../convex/_generated/api';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CURRENCY, TAX_RATE } from '../config/constants';
 
 const Orders = () => {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [expandedOrder, setExpandedOrder] = useState(null);
-  const { user } = useAuth();
+  const { user, token } = useAuth();
 
-  useEffect(() => {
-    fetchOrders();
-  }, []);
+  const orders = useQuery(api.orders.listMy, token ? { token } : 'skip');
+  const loading = orders === undefined;
 
-  const fetchOrders = async () => {
-    try {
-      const response = await api.get('/api/orders/my-orders');
-      // Sort orders by date (newest first) if not already
-      const sortedOrders = response.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      setOrders(sortedOrders);
-    } catch (error) {
-      console.error('Error fetching orders:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Bespoke status styling - Minimalist dots/text
+  // Bespoke status styling
   const getStatusConfig = (status) => {
     const statusLower = status?.toLowerCase();
     switch (statusLower) {
@@ -65,7 +49,6 @@ const Orders = () => {
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
-    // Optional: Add toast here
   };
 
   const toggleDetails = (orderId) => {
@@ -86,7 +69,7 @@ const Orders = () => {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black pb-24">
-      
+
       {/* --- Header Section --- */}
       <div className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-zinc-900">
         <div className="max-w-5xl mx-auto px-6 py-8">
@@ -96,20 +79,20 @@ const Orders = () => {
                 Orders
               </h1>
               <p className="text-zinc-500 font-mono text-xs uppercase tracking-widest">
-                {orders.length} Transactions Found // {user?.email}
+                {orders?.length ?? 0} Transactions Found // {user?.email}
               </p>
             </div>
             <Link to="/products" className="group flex items-center gap-2 text-sm font-bold hover:text-zinc-300 transition-colors">
-              New Drop <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Browse Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        {orders.length === 0 ? (
+        {!orders || orders.length === 0 ? (
           // --- Empty State ---
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-zinc-800 rounded-3xl"
@@ -118,7 +101,7 @@ const Orders = () => {
               <ShoppingBag className="h-8 w-8 text-zinc-600" />
             </div>
             <h2 className="text-xl font-bold text-white mb-2">No Purchase History</h2>
-            <p className="text-zinc-500 mb-8 font-mono text-sm">You haven't copped anything yet.</p>
+            <p className="text-zinc-500 mb-8 font-mono text-sm">You haven't placed any orders yet.</p>
             <Link
               to="/products"
               className="px-8 py-3 bg-white text-black font-bold rounded-lg hover:bg-zinc-200 transition-all"
@@ -144,11 +127,10 @@ const Orders = () => {
                   }`}
                 >
                   {/* --- Card Header (Clickable) --- */}
-                  <div 
+                  <div
                     onClick={() => toggleDetails(order._id)}
                     className="cursor-pointer p-6 flex flex-col md:flex-row gap-6 md:items-center justify-between"
                   >
-                    {/* Left: ID & Date */}
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-zinc-900 rounded-xl">
                         <Package className="w-6 h-6 text-white" />
@@ -156,7 +138,7 @@ const Orders = () => {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="font-mono text-lg text-white tracking-tight">#{order._id.slice(-6).toUpperCase()}</span>
-                          <button 
+                          <button
                             onClick={(e) => { e.stopPropagation(); copyToClipboard(order._id); }}
                             className="text-zinc-600 hover:text-white transition-colors"
                           >
@@ -164,27 +146,26 @@ const Orders = () => {
                           </button>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-zinc-500 font-mono uppercase">
-                          <span>{formatDate(order.createdAt)}</span>
+                          <span>{formatDate(order._creationTime)}</span>
                           <span className="w-1 h-1 bg-zinc-800 rounded-full"></span>
                           <span>{order.items.length} Item{order.items.length > 1 && 's'}</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Right: Status & Price */}
                     <div className="flex items-center justify-between md:justify-end gap-6 md:gap-12 border-t md:border-t-0 border-zinc-900 pt-4 md:pt-0 mt-2 md:mt-0">
-                       <div className="flex items-center gap-2">
-                          <div className={`w-2 h-2 rounded-full ${status.color} animate-pulse`}></div>
-                          <span className={`text-sm font-bold ${status.text}`}>{status.label}</span>
-                       </div>
-                       
-                       <div className="text-right">
-                          <span className="block font-mono text-xl font-bold text-white">
-                            ₹{order.totalAmount?.toFixed(2)}
-                          </span>
-                       </div>
+                      <div className="flex items-center gap-2">
+                        <div className={`w-2 h-2 rounded-full ${status.color} animate-pulse`}></div>
+                        <span className={`text-sm font-bold ${status.text}`}>{status.label}</span>
+                      </div>
 
-                       <ChevronRight className={`w-5 h-5 text-zinc-600 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
+                      <div className="text-right">
+                        <span className="block font-mono text-xl font-bold text-white">
+                          {CURRENCY}{order.totalAmount?.toFixed(2)}
+                        </span>
+                      </div>
+
+                      <ChevronRight className={`w-5 h-5 text-zinc-600 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
                     </div>
                   </div>
 
@@ -198,26 +179,26 @@ const Orders = () => {
                         className="overflow-hidden"
                       >
                         <div className="border-t border-zinc-900 bg-zinc-900/30">
-                          
+
                           {/* Items Grid */}
                           <div className="p-6 space-y-4">
                             {order.items.map((item, idx) => (
                               <div key={idx} className="flex gap-4 items-center">
                                 <div className="w-16 h-16 bg-zinc-800 rounded-lg overflow-hidden flex-shrink-0 border border-zinc-800">
-                                  <img 
-                                    src={item.product?.image} 
-                                    alt={item.product?.name}
+                                  <img
+                                    src={item.image}
+                                    alt={item.name}
                                     className="w-full h-full object-cover opacity-80"
                                   />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <h4 className="text-white font-bold truncate">{item.product?.name}</h4>
+                                  <h4 className="text-white font-bold truncate">{item.name}</h4>
                                   <p className="text-zinc-500 text-xs font-mono mt-1">
                                     SIZE: {item.size || 'N/A'} <span className="mx-2">/</span> QTY: {item.quantity}
                                   </p>
                                 </div>
                                 <div className="text-white font-mono text-sm">
-                                  ₹{(item.price * item.quantity).toFixed(2)}
+                                  {CURRENCY}{(item.price * item.quantity).toFixed(2)}
                                 </div>
                               </div>
                             ))}
@@ -225,51 +206,45 @@ const Orders = () => {
 
                           {/* Footer Info (Address & Summary) */}
                           <div className="bg-black/40 p-6 grid md:grid-cols-2 gap-8 border-t border-zinc-900">
-                             
-                             {/* Shipping Info */}
-                             {order.shippingAddress && (
-                               <div>
-                                 <h5 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                    <Truck className="w-3 h-3" /> Shipping Details
-                                 </h5>
-                                 <div className="text-sm text-zinc-300 leading-relaxed">
-                                   <p className="text-white font-bold mb-1">{order.shippingAddress.name}</p>
-                                   <p>{order.shippingAddress.address}</p>
-                                   <p>{order.shippingAddress.city}, {order.shippingAddress.state}</p>
-                                   <p className="font-mono mt-1 text-zinc-500">{order.shippingAddress.zipCode}</p>
-                                   {order.shippingAddress.phone && (
-                                      <p className="mt-2 text-xs text-zinc-500 flex items-center gap-1">
-                                        <span className="uppercase">Contact:</span> {order.shippingAddress.phone}
-                                      </p>
-                                   )}
-                                 </div>
-                               </div>
-                             )}
 
-                             {/* Payment Summary */}
-                             <div>
+                            {order.shippingAddress && (
+                              <div>
                                 <h5 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                  <CreditCard className="w-3 h-3" /> Payment Summary
+                                  <Truck className="w-3 h-3" /> Shipping Details
                                 </h5>
-                                <div className="space-y-2 text-sm">
-                                   <div className="flex justify-between text-zinc-400">
-                                      <span>Subtotal</span>
-                                      <span className="font-mono">₹{(order.totalAmount / 1.08).toFixed(2)}</span>
-                                   </div>
-                                   <div className="flex justify-between text-zinc-400">
-                                      <span>Tax (8%)</span>
-                                      <span className="font-mono">₹{(order.totalAmount - (order.totalAmount / 1.08)).toFixed(2)}</span>
-                                   </div>
-                                   <div className="flex justify-between text-zinc-400">
-                                      <span>Shipping</span>
-                                      <span className="text-white text-xs uppercase font-bold">Free</span>
-                                   </div>
-                                   <div className="border-t border-dashed border-zinc-800 pt-2 mt-2 flex justify-between items-center">
-                                      <span className="font-bold text-white">Total Paid</span>
-                                      <span className="font-mono text-lg text-white font-bold">₹{order.totalAmount.toFixed(2)}</span>
-                                   </div>
+                                <div className="text-sm text-zinc-300 leading-relaxed">
+                                  <p className="text-white font-bold mb-1">{order.shippingAddress.name}</p>
+                                  <p>{order.shippingAddress.address}</p>
+                                  <p>{order.shippingAddress.city}, {order.shippingAddress.state}</p>
+                                  <p className="font-mono mt-1 text-zinc-500">{order.shippingAddress.zipCode}</p>
                                 </div>
-                             </div>
+                              </div>
+                            )}
+
+                            {/* Payment Summary */}
+                            <div>
+                              <h5 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                                <CreditCard className="w-3 h-3" /> Payment Summary
+                              </h5>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between text-zinc-400">
+                                  <span>Subtotal</span>
+                                  <span className="font-mono">{CURRENCY}{(order.totalAmount / (1 + TAX_RATE)).toFixed(2)}</span>
+                                </div>
+                                <div className="flex justify-between text-zinc-400">
+                                  <span>Tax ({(TAX_RATE * 100).toFixed(0)}%)</span>
+                                  <span className="font-mono">{CURRENCY}{(order.totalAmount - (order.totalAmount / (1 + TAX_RATE))).toFixed(2)}</span>
+                                </div>
+                                <div className="flex justify-between text-zinc-400">
+                                  <span>Shipping</span>
+                                  <span className="text-white text-xs uppercase font-bold">Free</span>
+                                </div>
+                                <div className="border-t border-dashed border-zinc-800 pt-2 mt-2 flex justify-between items-center">
+                                  <span className="font-bold text-white">Total Paid</span>
+                                  <span className="font-mono text-lg text-white font-bold">{CURRENCY}{order.totalAmount.toFixed(2)}</span>
+                                </div>
+                              </div>
+                            </div>
 
                           </div>
                         </div>

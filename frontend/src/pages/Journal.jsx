@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Clock, Calendar, BookOpen, Send } from "lucide-react";
 
@@ -20,39 +20,38 @@ const itemVariants = {
   }
 };
 
+// CUSTOMIZE: replace with your own posts (or move them to Convex later)
 const samplePosts = [
   {
     id: 1,
-    category: "Materials",
-    title: "On Fabrics: Why Weight Matters",
-    date: "Dec 01, 2025",
+    category: "General",
+    title: "Post 01 — Getting Started",
+    date: "Jan 01, 2026",
     readTime: "4 min read",
-    excerpt: "A short exploration into GSM, drape, and why heavier tees tend to age with more character than their lightweight counterparts.",
+    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
     image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: 2,
-    category: "Design Process",
-    title: "The Art of Invisible Branding",
-    date: "Nov 14, 2025",
+    category: "General",
+    title: "Post 02 — A Placeholder Story",
+    date: "Dec 14, 2025",
     readTime: "6 min read",
-    excerpt: "Why we choose typographic marks over loud logos. A deep dive into placement, subtlety, and the quiet confidence of minimal design.",
-    image: "https://i.pinimg.com/736x/3c/16/8a/3c168a34b8895695699cc3a486da91d5.jpg"
+    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: 3,
-    category: "Studio Life",
-    title: "Analog Rituals in a Digital World",
+    category: "General",
+    title: "Post 03 — What Comes Next",
     date: "Oct 28, 2025",
     readTime: "3 min read",
-    excerpt: "A visual diary from our screen-printing bench. The smell of ink, the sound of the squeegee, and the imperfections that make it human.",
-    image: "https://i.pinimg.com/1200x/78/14/d4/7814d4cfc3ee0ee42613a56dfef70f85.jpg"
+    excerpt: "A neutral placeholder post. Replace this content with your own updates, stories, or announcements.",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
   },
 ];
 
 const Journal = () => {
-  const [hoveredPost, setHoveredPost] = useState(null);
-
   return (
     <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-hidden font-sans">
       
@@ -80,12 +79,12 @@ const Journal = () => {
               </motion.div>
               
               <motion.h1 variants={itemVariants} className="text-5xl md:text-8xl font-black tracking-tighter text-white mb-6">
-                NOTES ON <br/> 
-                <span className="text-zinc-500">CRAFT & CULTURE</span>
+                NOTES & <br/> 
+                <span className="text-zinc-500">UPDATES</span>
               </motion.h1>
               
               <motion.p variants={itemVariants} className="text-lg text-zinc-400 max-w-xl leading-relaxed">
-                A collection of essays, studio notes, and visual stories about fabric, thoughtful design, and the process behind the product.
+                A collection of essays, news, and visual stories about the product, the process, and the people behind it.
               </motion.p>
             </div>
           </motion.div>
@@ -107,8 +106,6 @@ const Journal = () => {
                 key={post.id} 
                 variants={itemVariants} 
                 className="group cursor-pointer"
-                onMouseEnter={() => setHoveredPost(post.id)}
-                onMouseLeave={() => setHoveredPost(null)}
               >
                 {/* Image Container */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md mb-8 bg-zinc-900">

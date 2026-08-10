@@ -5,6 +5,7 @@ import {
   ArrowUpRightIcon
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { CURRENCY } from '../../config/constants';
 
 const ProductCard = ({ product, viewMode = 'grid' }) => {
   const { addToCart } = useCart();
@@ -57,7 +58,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
            {/* Price & Action */}
            <div className="flex items-center gap-8 w-full sm:w-auto justify-between sm:justify-end">
               <span className="font-mono text-lg font-bold text-white">
-                 ₹{product.price.toFixed(2)}
+                 {CURRENCY}{product.price.toFixed(2)}
               </span>
               
               <button
@@ -114,7 +115,7 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
              </h3>
            </Link>
            <span className="text-sm font-mono font-medium text-zinc-400">
-             ₹{product.price}
+             {CURRENCY}{product.price}
            </span>
         </div>
         

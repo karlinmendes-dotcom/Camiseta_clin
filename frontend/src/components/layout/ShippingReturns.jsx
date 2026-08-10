@@ -85,7 +85,7 @@ const ShippingReturns = () => {
             </span>
             <span className="flex items-center gap-2">
               <Truck className="w-4 h-4 text-white" />
-              Free Ship &gt; ₹499
+              Free Shipping Available
             </span>
             <span className="flex items-center gap-2">
               <RotateCcw className="w-4 h-4 text-white" />
@@ -133,11 +133,11 @@ const ShippingReturns = () => {
                       </div>
                       <div>
                         <div className="text-sm text-zinc-500 font-mono uppercase mb-1">Standard Cost</div>
-                        <div className="text-white">Free on orders over ₹499</div>
+                        <div className="text-white">Free on qualifying orders</div>
                       </div>
                       <div className="pt-4 border-t border-zinc-800">
                         <p className="text-zinc-400 text-sm leading-relaxed">
-                          Orders placed before 2PM IST are typically processed the same day. Tracking details are emailed upon dispatch.
+                          Orders placed before 2PM are typically processed the same day. Tracking details are emailed upon dispatch.
                         </p>
                       </div>
                     </div>

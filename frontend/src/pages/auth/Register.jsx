@@ -6,7 +6,6 @@ import {
   CheckCircle,
   Zap
 } from 'lucide-react';
-import Lightning from './Lightning';
 import { useAuth } from '../../context/AuthContext';
 
 const Register = () => {
@@ -61,16 +60,6 @@ const Register = () => {
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden px-4 py-12">
       
       {/* --- BACKGROUND LAYERS --- */}
-      <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-        <Lightning
-          hue={280} // Purple hue for Registration
-          xOffset={0}
-          speed={0.8}
-          intensity={0.5}
-          size={1.2}
-        />
-      </div>
-
       {/* Technical Grid Overlay */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
       

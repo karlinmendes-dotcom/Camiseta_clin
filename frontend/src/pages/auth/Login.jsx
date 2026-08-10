@@ -6,7 +6,6 @@ import {
   ShieldAlert,
   Zap
 } from 'lucide-react';
-import Lightning from './Lightning';
 import { useAuth } from '../../context/AuthContext';
 
 const Login = () => {
@@ -40,21 +39,10 @@ const Login = () => {
       
       {/* --- BACKGROUND LAYERS --- */}
       
-      {/* 1. Lightning Effect (Z-0) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <Lightning
-          hue={200} // Desaturated blue/white for a colder look
-          xOffset={0}
-          speed={1.5}
-          intensity={1}
-          size={1.2}
-        />
-      </div>
-
-      {/* 2. Technical Grid Overlay (Z-0) */}
+      {/* 1. Technical Grid Overlay (Z-0) */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
-      {/* 3. Vignette to focus center */}
+      {/* 2. Vignette to focus center */}
       <div className="absolute inset-0 bg-radial-gradient(circle, transparent 20%, black 100%) pointer-events-none z-0"></div>
 
 

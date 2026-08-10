@@ -47,9 +47,9 @@ const Navbar = () => {
 
   return (
     <>
-      {/* 1. Announcement Ticker */}
+      {/* 1. Announcement Ticker — CUSTOMIZE: replace with your own message */}
       <div className="bg-zinc-900 text-zinc-400 text-[10px] font-mono uppercase tracking-widest py-2 px-4 text-center relative z-50 border-b border-zinc-800">
-        <span className="animate-pulse text-white">●</span> Free Shipping on Orders Over ₹499
+        <span className="animate-pulse text-white">●</span> Welcome — customize this announcement
       </div>
 
       {/* 2. Main Navbar */}
@@ -85,18 +85,18 @@ const Navbar = () => {
             {/* --- Center: LOGO --- */}
             <div className="flex-shrink-0 flex justify-center">
               <Link to="/" className="group flex items-center gap-3">
-                {/* Visual Mark */}
+                {/* Visual Mark — CUSTOMIZE: brand logo mark */}
                 <div className="w-10 h-10 bg-white flex items-center justify-center group-hover:rotate-180 transition-transform duration-500 ease-out">
-                  <span className="font-black text-black text-xl leading-none">T</span>
+                  <span className="font-black text-black text-xl leading-none">A</span>
                 </div>
                 
-                {/* Text Mark */}
+                {/* Text Mark — CUSTOMIZE: brand wordmark */}
                 <div className="flex flex-col items-start">
                   <h1 className="text-xl font-black tracking-tighter text-white leading-none">
-                    TSHIRT<span className="text-zinc-600">STORE</span>
+                    YOUR<span className="text-zinc-600">STORE</span>
                   </h1>
                   <span className="text-[8px] font-mono text-zinc-500 tracking-[0.2em] uppercase hidden sm:block">
-                    Est. 2025
+                    Base Template
                   </span>
                 </div>
               </Link>
@@ -152,7 +152,7 @@ const Navbar = () => {
                       <Link to="/profile" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Profile</Link>
                       <Link to="/orders" className="block px-3 py-2 text-xs font-mono text-zinc-400 hover:text-white hover:bg-zinc-900 uppercase">Orders</Link>
                       {user.role === 'admin' && (
-                        <Link to="/admin/dashboard" className="block px-3 py-2 text-xs font-mono text-red-400 hover:text-blue-3 00 hover:bg-zinc-900 uppercase">Admin Dashboard</Link>
+                        <Link to="/admin/dashboard" className="block px-3 py-2 text-xs font-mono text-red-400 hover:text-white hover:bg-zinc-900 uppercase">Admin Dashboard</Link>
                       )}
                       <button onClick={handleLogout} className="w-full text-left px-3 py-2 text-xs font-mono text-zinc-500 hover:text-white hover:bg-zinc-900 uppercase mt-2 border-t border-zinc-900">
                         Log Out
@@ -216,7 +216,7 @@ const Navbar = () => {
             <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-6">
               {[
                 { to: "/", label: "Index", sub: "Start Here" },
-                { to: "/products", label: "Shop", sub: "Latest Drops" },
+                { to: "/products", label: "Shop", sub: "Browse Catalog" },
                 { to: "/about", label: "Studio", sub: "Our Philosophy" },
                 { to: "/contact", label: "Contact", sub: "Get Help" },
               ].filter(Boolean).map((item, i) => (

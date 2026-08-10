@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  EyeIcon, 
-  EyeOffIcon, 
-  Shield, 
-  Terminal, 
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  EyeIcon,
+  EyeOffIcon,
+  Shield,
+  Terminal,
   ArrowLeft,
   Cpu
 } from 'lucide-react';
-import Lightning from '../auth/Lightning';
-import api from '../../config/axios';
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 
@@ -35,11 +33,13 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      const response = await api.post('/api/admin/auth/login', formData);
-      await login(formData.email, formData.password, true);
-      navigate('/admin/dashboard');
+      const user = await login(formData.email, formData.password, true);
+      if (user?.role === 'admin') {
+        navigate('/admin/dashboard');
+      }
     } catch (error) {
-      toast.error(error.response?.data?.msg || 'UNAUTHORIZED_ACCESS_ATTEMPT');
+      const message = error?.data?.message || 'UNAUTHORIZED_ACCESS_ATTEMPT';
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -51,30 +51,17 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden px-4">
-      
-      {/* --- BACKGROUND LAYERS --- */}
-      <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
-        <Lightning
-          hue={180} // Cyan/Teal for Admin
-          xOffset={0}
-          speed={0.5}
-          intensity={0.6}
-          size={1}
-        />
-      </div>
 
-      {/* Technical Grid Overlay */}
+      {/* --- BACKGROUND LAYERS --- */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#083344_1px,transparent_1px),linear-gradient(to_bottom,#083344_1px,transparent_1px)] bg-[size:32px_32px] opacity-20 pointer-events-none"></div>
-      
-      {/* Vignette */}
+
       <div className="absolute inset-0 bg-radial-gradient(circle, transparent 20%, black 100%) pointer-events-none z-0"></div>
 
       {/* --- MAIN CONTENT --- */}
       <div className="w-full max-w-md relative z-10">
-        
-        {/* Container: Darker, Cyan Borders */}
+
         <div className="bg-black/80 backdrop-blur-xl border border-cyan-900/30 p-8 sm:p-12 relative overflow-hidden shadow-[0_0_50px_-12px_rgba(6,182,212,0.1)]">
-          
+
           {/* Header */}
           <div className="mb-10 relative">
             <div className="flex items-center gap-3 mb-4">
@@ -82,13 +69,14 @@ const AdminLogin = () => {
               <span className="font-mono text-[10px] text-cyan-600 uppercase tracking-widest">Restricted_Area // Root_Access</span>
             </div>
             <h1 className="text-4xl font-black text-white uppercase tracking-tighter flex items-center gap-3">
-              Admin<br />Portal
+              Admin
+              <br />Portal
               <Shield className="w-8 h-8 text-cyan-900 stroke-[1.5]" />
             </h1>
           </div>
 
           <form className="space-y-8" onSubmit={handleSubmit}>
-            
+
             {/* Email Field */}
             <div className="group/field">
               <label htmlFor="email" className={labelClass}>
@@ -101,7 +89,7 @@ const AdminLogin = () => {
                   type="email"
                   required
                   className={inputClass}
-                  placeholder="ADMIN@ROOT.SYS"
+                  placeholder="ADMIN@EXAMPLE.COM"
                   value={formData.email}
                   onChange={handleChange}
                 />
@@ -151,30 +139,25 @@ const AdminLogin = () => {
             </button>
           </form>
 
-          {/* Demo Credentials - Styled as System Log */}
+          {/* Setup Note */}
           <div className="mt-8 border-t border-dashed border-cyan-900/30 pt-6">
-            <p className="text-[10px] font-mono text-cyan-900 uppercase mb-2 tracking-widest">// DEMO_CREDENTIALS</p>
-            <div className="bg-black/50 border border-zinc-900 p-3 font-mono text-[10px] text-zinc-500 space-y-1">
-              <div className="flex justify-between">
-                <span>Admin:</span>
-                <span className="text-zinc-300">admin@gmail.com</span>
-              </div>
-              <div className="flex justify-between">
-                <span>PASS:</span>
-                <span className="text-zinc-300">admin123</span>
-              </div>
-            </div>
+            <p className="text-[10px] font-mono text-cyan-900 uppercase mb-2 tracking-widest">// FIRST_RUN_SETUP</p>
+            <p className="text-[10px] font-mono text-zinc-600 leading-relaxed">
+              No admin exists yet? Create the first admin with the
+              <span className="text-zinc-300"> createInitialAdmin </span>
+              Convex mutation (see ARCHITECTURE.md). No default credentials are shipped.
+            </p>
           </div>
 
           {/* Back Link */}
           <div className="mt-6 text-center">
-            <a 
-              href="/" 
+            <Link
+              to="/"
               className="inline-flex items-center gap-2 text-[10px] font-mono text-zinc-600 hover:text-white transition-colors uppercase tracking-wider"
             >
               <ArrowLeft className="w-3 h-3" />
               Terminate_Sequence
-            </a>
+            </Link>
           </div>
 
         </div>

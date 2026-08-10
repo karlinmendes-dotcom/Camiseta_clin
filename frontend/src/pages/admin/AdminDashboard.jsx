@@ -1,22 +1,37 @@
 import { useState, useEffect } from 'react';
-import { 
-  PackageIcon, UsersIcon, IndianRupeeIcon, 
-  ShoppingCartIcon, PlusIcon, EditIcon, 
+import {
+  PackageIcon,
+  UsersIcon,
+  ShoppingCartIcon,
+  PlusIcon,
+  EditIcon,
   TrashIcon,
   Package,
   FileText,
   Image as ImageIcon,
   Tag,
-  Layers,
   X,
   Activity,
   Terminal,
   ArrowRight
 } from 'lucide-react';
-import api from '../../config/axios';
+import { useQuery, useMutation } from 'convex/react';
+import { api } from '../../../convex/_generated/api';
+import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
+import { CURRENCY } from '../../config/constants';
 
 const AdminDashboard = () => {
+  const { token } = useAuth();
+
+  const statsData = useQuery(api.admin.dashboardStats, token ? { token } : 'skip');
+  const productsData = useQuery(api.products.list, { limit: 5 });
+  const ordersData = useQuery(api.orders.listAll, token ? { token, limit: 5 } : 'skip');
+
+  const createProduct = useMutation(api.products.create);
+  const updateProduct = useMutation(api.products.update);
+  const deleteProduct = useMutation(api.products.remove);
+
   const [stats, setStats] = useState({
     totalProducts: 0,
     totalOrders: 0,
@@ -40,52 +55,53 @@ const AdminDashboard = () => {
   });
 
   useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    try {
-      const [statsRes, productsRes, ordersRes] = await Promise.all([
-        api.get('/api/admin/dashboard'),
-        api.get('/api/products?limit=5'),
-        api.get('/api/orders?limit=5')
-      ]);
-
-      setStats(statsRes.data.stats);
-      setProducts(productsRes.data.products);
-      setOrders(ordersRes.data.orders);
-    } catch (error) {
-      toast.error('Failed to fetch dashboard data');
-    } finally {
+    if (statsData !== undefined && productsData !== undefined && ordersData !== undefined) {
+      setStats(statsData.stats);
+      setProducts(productsData.products);
+      setOrders(ordersData.orders);
       setLoading(false);
     }
+  }, [statsData, productsData, ordersData]);
+
+  const resetProductForm = () => {
+    setProductForm({
+      name: '',
+      description: '',
+      price: '',
+      image: '',
+      category: '',
+      stock: '',
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: ['Black', 'White', 'Blue', 'Red']
+    });
   };
 
   const handleProductSubmit = async (e) => {
     e.preventDefault();
     try {
+      const payload = {
+        token,
+        name: productForm.name,
+        description: productForm.description,
+        price: Number(productForm.price),
+        image: productForm.image,
+        category: productForm.category,
+        stock: Number(productForm.stock),
+        sizes: productForm.sizes,
+        colors: productForm.colors,
+      };
       if (editingProduct) {
-        await api.put(`/api/products/${editingProduct._id}`, productForm);
+        await updateProduct({ ...payload, id: editingProduct._id });
         toast.success('Product database updated');
       } else {
-        await api.post('/api/products', productForm);
+        await createProduct(payload);
         toast.success('New entry created');
       }
       setShowProductForm(false);
       setEditingProduct(null);
-      setProductForm({
-        name: '',
-        description: '',
-        price: '',
-        image: '',
-        category: '',
-        stock: '',
-        sizes: ['S', 'M', 'L', 'XL'],
-        colors: ['Black', 'White', 'Blue', 'Red']
-      });
-      fetchDashboardData();
+      resetProductForm();
     } catch (error) {
-      toast.error('Operation failed');
+      toast.error(error?.data?.message || 'Operation failed');
     }
   };
 
@@ -106,11 +122,10 @@ const AdminDashboard = () => {
 
   const handleDeleteProduct = async (productId) => {
     if (!confirm('CONFIRM DELETION: This action cannot be undone.')) return;
-    
+
     try {
-      await api.delete(`/api/products/${productId}`);
+      await deleteProduct({ token, id: productId });
       toast.success('Entry removed');
-      fetchDashboardData();
     } catch (error) {
       toast.error('Delete failed');
     }
@@ -123,14 +138,14 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-         <div className="text-white font-mono animate-pulse">LOADING SYSTEM DATA...</div>
+        <div className="text-white font-mono animate-pulse">LOADING SYSTEM DATA...</div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white selection:text-black pb-20">
-      
+
       {/* Header */}
       <header className="border-b border-zinc-800 sticky top-0 bg-black/80 backdrop-blur-md z-30">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -146,7 +161,7 @@ const AdminDashboard = () => {
           </div>
 
           <button
-            onClick={() => setShowProductForm(true)}
+            onClick={() => { setEditingProduct(null); resetProductForm(); setShowProductForm(true); }}
             className="bg-white text-black hover:bg-zinc-200 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-all flex items-center gap-2 group"
           >
             <PlusIcon className="h-4 w-4 group-hover:rotate-90 transition-transform" />
@@ -156,10 +171,9 @@ const AdminDashboard = () => {
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-10">
-        
-        {/* Stats Grid - Brutalist Style */}
+
+        {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-zinc-800 mb-16 bg-zinc-900/20">
-          {/* Stat 1 */}
           <div className="p-8 border-b md:border-b-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
               <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_PRODUCTS</span>
@@ -168,7 +182,6 @@ const AdminDashboard = () => {
             <p className="text-4xl font-bold font-mono">{stats.totalProducts.toString().padStart(2, '0')}</p>
           </div>
 
-          {/* Stat 2 */}
           <div className="p-8 border-b md:border-b-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
               <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">TOTAL_ORDERS</span>
@@ -177,7 +190,6 @@ const AdminDashboard = () => {
             <p className="text-4xl font-bold font-mono">{stats.totalOrders.toString().padStart(2, '0')}</p>
           </div>
 
-          {/* Stat 3 */}
           <div className="p-8 border-b md:border-r-0 lg:border-r border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
               <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">ACTIVE_USERS</span>
@@ -186,18 +198,17 @@ const AdminDashboard = () => {
             <p className="text-4xl font-bold font-mono">{stats.totalUsers.toString().padStart(2, '0')}</p>
           </div>
 
-          {/* Stat 4 */}
           <div className="p-8 border-zinc-800 hover:bg-zinc-900 transition-colors group">
             <div className="flex justify-between items-start mb-4">
-              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">REVENUE (INR)</span>
+              <span className="text-xs font-mono text-zinc-500 group-hover:text-white transition-colors">REVENUE</span>
               <Activity className="h-4 w-4 text-zinc-600" />
             </div>
-            <p className="text-4xl font-bold font-mono text-white">₹{stats.totalRevenue.toLocaleString()}</p>
+            <p className="text-4xl font-bold font-mono text-white">{CURRENCY}{stats.totalRevenue.toLocaleString()}</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          
+
           {/* Recent Products */}
           <section>
             <div className="flex items-center justify-between mb-6 border-b border-zinc-800 pb-4">
@@ -217,7 +228,7 @@ const AdminDashboard = () => {
                     </div>
                     <div>
                       <p className="font-bold text-sm uppercase tracking-wide">{product.name}</p>
-                      <p className="text-xs font-mono text-zinc-500 mt-1">₹{product.price} // STOCK: {product.stock}</p>
+                      <p className="text-xs font-mono text-zinc-500 mt-1">{CURRENCY}{product.price} // STOCK: {product.stock}</p>
                     </div>
                   </div>
                   <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -266,9 +277,9 @@ const AdminDashboard = () => {
                   </div>
                   <div className="flex justify-between items-end">
                     <p className="text-xs text-zinc-500 font-mono">
-                      {new Date(order.createdAt).toLocaleDateString()}
+                      {new Date(order._creationTime).toLocaleDateString()}
                     </p>
-                    <p className="font-mono font-bold">₹{order.totalAmount}</p>
+                    <p className="font-mono font-bold">{CURRENCY}{order.totalAmount}</p>
                   </div>
                 </div>
               ))}
@@ -281,7 +292,7 @@ const AdminDashboard = () => {
       {showProductForm && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-black border border-zinc-700 w-full max-w-xl shadow-2xl relative animate-in fade-in zoom-in duration-200">
-            
+
             {/* Modal Header */}
             <div className="flex justify-between items-center p-6 border-b border-zinc-800 bg-zinc-900/30">
               <h2 className="text-lg font-bold uppercase tracking-widest flex items-center gap-2">
@@ -300,7 +311,7 @@ const AdminDashboard = () => {
 
             {/* Modal Body */}
             <form onSubmit={handleProductSubmit} className="p-6 md:p-8 space-y-6 max-h-[80vh] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-800">
-              
+
               <div className="space-y-6">
                 <div>
                   <label className={labelClass}>Product Designation</label>
@@ -334,7 +345,7 @@ const AdminDashboard = () => {
 
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <label className={labelClass}>Unit Cost (INR)</label>
+                    <label className={labelClass}>Unit Price</label>
                     <input
                       type="number"
                       value={productForm.price}

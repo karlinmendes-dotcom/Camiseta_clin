@@ -2,34 +2,36 @@ import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  StarIcon,
-  HeartIcon,
-  ShareIcon,
   TruckIcon,
   ShieldCheckIcon,
   ShoppingBagIcon,
   MinusIcon,
   PlusIcon
 } from "lucide-react";
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
 import { useCart } from "../context/CartContext";
-import api from "../config/axios";
+import { CURRENCY } from "../config/constants";
 import ProductCard from "../components/products/ProductCard";
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [relatedProducts, setRelatedProducts] = useState([]);
   const [size, setSize] = useState("");
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
+  const product = useQuery(api.products.get, { id });
+  const relatedData = useQuery(api.products.list, { limit: 4 });
+  const relatedProducts = relatedData?.products ?? [];
+  const loading = product === undefined;
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    fetchProduct();
-    fetchRelatedProducts();
+    setSelectedImageIndex(0);
+    setQuantity(1);
+    setSize("");
   }, [id]);
 
   useEffect(() => {
@@ -37,27 +39,6 @@ const ProductDetail = () => {
       setSize(product.sizes[0]);
     }
   }, [product]);
-
-  const fetchProduct = async () => {
-    try {
-      setLoading(true);
-      const response = await api.get(`/api/products/${id}`);
-      setProduct(response.data);
-    } catch (error) {
-      console.error("Error fetching product:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchRelatedProducts = async () => {
-    try {
-      const response = await api.get(`/api/products?limit=4`);
-      setRelatedProducts(response.data.products);
-    } catch (error) {
-      console.error("Error fetching related products:", error);
-    }
-  };
 
   const handleAddToCart = () => {
     addToCart(product, quantity, size);
@@ -67,10 +48,8 @@ const ProductDetail = () => {
     navigate("/checkout", { state: { buyNow: { product, quantity, size } } });
   };
 
-  const incrementQty = () =>
-    setQuantity(prev => Math.min(prev + 1, product?.stock || 10));
-  const decrementQty = () =>
-    setQuantity(prev => Math.max(prev - 1, 1));
+  const incrementQty = () => setQuantity(prev => Math.min(prev + 1, product?.stock || 10));
+  const decrementQty = () => setQuantity(prev => Math.max(prev - 1, 1));
 
   if (loading) {
     return (
@@ -85,7 +64,7 @@ const ProductDetail = () => {
       <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white">
         <h2 className="text-3xl font-bold mb-4">Product Not Found</h2>
         <Link to="/products" className="text-purple-400 hover:underline">
-          Return to Shop
+          Return to Catalog
         </Link>
       </div>
     );
@@ -98,11 +77,9 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white pb-16 sm:pb-20">
-      {/* Slightly smaller padding on mobile, wider on desktop */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* Main grid – single column on mobile, 2 columns on large screens */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-          
+
           {/* --- LEFT: IMAGE GALLERY --- */}
           <div className="space-y-4 sm:space-y-6 lg:sticky lg:top-24 lg:self-start">
             <div className="relative aspect-[4/5] w-full bg-zinc-900 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 shadow-2xl shadow-purple-900/10">
@@ -118,15 +95,8 @@ const ProductDetail = () => {
                   className="w-full h-full object-cover"
                 />
               </AnimatePresence>
-
-              <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
-                <button className="p-2.5 sm:p-3 bg-black/50 backdrop-blur-md rounded-full hover:bg-purple-600 transition-colors group">
-                  <HeartIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:scale-110 transition-transform" />
-                </button>
-              </div>
             </div>
 
-            {/* Thumbnails – full width scrollable on mobile */}
             <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
               {images.map((img, index) => (
                 <button
@@ -148,7 +118,7 @@ const ProductDetail = () => {
           <div className="flex flex-col mt-6 lg:mt-0">
             <div className="mb-2">
               <span className="text-purple-400 font-bold tracking-widest text-xs uppercase">
-                New Drop
+                New Arrival
               </span>
             </div>
 
@@ -156,23 +126,27 @@ const ProductDetail = () => {
               {product.name}
             </h1>
 
-            {/* Rating */}
+            {/* Status */}
             <div className="flex items-center gap-3 sm:gap-4 mb-6">
-              <div className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-                <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                <span className="text-sm font-semibold">4.8</span>
-                <span className="text-xs text-gray-500 ml-1">(128 reviews)</span>
-              </div>
+              <span
+                className={`text-xs font-bold uppercase tracking-widest px-3 py-1.5 border ${
+                  product.stock > 0
+                    ? "border-emerald-900 text-emerald-400 bg-emerald-900/10"
+                    : "border-red-900 text-red-400 bg-red-900/10"
+                }`}
+              >
+                {product.stock > 0 ? "In Stock" : "Out of Stock"}
+              </span>
             </div>
 
             {/* Price */}
             <div className="mb-6 sm:mb-8 flex items-baseline gap-3 sm:gap-4">
               <span className="text-3xl sm:text-4xl font-bold text-white">
-                ₹{product.price}
+                {CURRENCY}{product.price}
               </span>
               {product.originalPrice && (
                 <span className="text-base sm:text-lg text-gray-600 line-through decoration-2">
-                  ₹{product.originalPrice}
+                  {CURRENCY}{product.originalPrice}
                 </span>
               )}
             </div>
@@ -213,7 +187,6 @@ const ProductDetail = () => {
 
             {/* QUANTITY & ADD TO CART */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-10">
-              {/* Quantity Stepper */}
               <div className="flex items-center bg-zinc-900 rounded-xl border border-zinc-700 w-full sm:w-auto">
                 <button
                   onClick={decrementQty}
@@ -232,7 +205,6 @@ const ProductDetail = () => {
                 </button>
               </div>
 
-              {/* Add Button */}
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -264,7 +236,7 @@ const ProductDetail = () => {
                     Free Shipping
                   </h4>
                   <p className="text-xs text-gray-500">
-                    On all orders over ₹499
+                    On qualifying orders
                   </p>
                 </div>
               </div>

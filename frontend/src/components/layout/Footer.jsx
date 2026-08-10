@@ -42,16 +42,17 @@ const Footer = () => {
             <div>
               <div className="mb-8">
                 <div className="w-12 h-12 bg-white flex items-center justify-center mb-6">
-                  <span className="font-black text-black text-2xl leading-none">T</span>
+                  <span className="font-black text-black text-2xl leading-none">A</span>
                 </div>
+                {/* CUSTOMIZE: footer brand statement */}
                 <h2 className="text-4xl font-black tracking-tighter uppercase leading-[0.9]">
-                  Redefine<br/>The Standard.
+                  Built<br/>To Adapt.
                 </h2>
               </div>
               <p className="text-zinc-500 text-sm max-w-xs font-mono leading-relaxed">
-                // EST. 2025<br/>
-                Engineered in Pune, India.<br/>
-                Premium garments for the modern minimalist. We prioritize longevity over trends.
+                // BASE TEMPLATE<br/>
+                A clean foundation for your next product.<br/>
+                Reusable engineering, ready to be customized.
               </p>
             </div>
 
@@ -103,9 +104,9 @@ const Footer = () => {
               <div>
                 <h4 className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6">Support</h4>
                 <ul className="space-y-2">
-                  {['Fabric & Care', 'Shipping & Returns', 'Size Guide', 'Contact Us'].map((link, i) => {
+                  {['Product Care', 'Shipping & Returns', 'Size Guide', 'Contact Us'].map((link, i) => {
                     let path = '/contact';
-                    if (link === 'Fabric & Care') path = '/fabric-care';
+                    if (link === 'Product Care') path = '/care';
                     if (link === 'Shipping & Returns') path = '/shipping-returns';
                     if (link === 'Size Guide') path = '/size-guide';
                     return (
@@ -125,7 +126,7 @@ const Footer = () => {
           {/* --- RIGHT: Newsletter (Span 4) --- */}
           <div className="lg:col-span-4 p-8 md:p-16 flex flex-col justify-center bg-zinc-950">
             <h3 className="text-2xl font-bold uppercase mb-2">Newsletter</h3>
-            <p className="text-zinc-500 text-sm mb-8">Subscribe for exclusive drops and archive access.</p>
+            <p className="text-zinc-500 text-sm mb-8">Subscribe for updates on new products and offers.</p>
             
             <form className="relative group" onSubmit={(e) => e.preventDefault()}>
               <input 
@@ -140,8 +141,8 @@ const Footer = () => {
 
             <div className="mt-auto pt-12">
               <p className="font-mono text-[10px] text-zinc-600 uppercase">
-                Dev by Sahil Jadhav <br/>
-                Pune, MH — IN
+                Base Template <br/>
+                Freebuff + Convex
               </p>
             </div>
           </div>
@@ -153,7 +154,7 @@ const Footer = () => {
       <div className="border-t border-white/10 overflow-hidden">
         <div className="max-w-[1800px] mx-auto px-4">
           <h1 className="text-[12vw] sm:text-[13.5vw] leading-[0.8] font-black tracking-tighter text-zinc-900 select-none text-center pointer-events-none">
-            TSHIRTSTORE®
+            YOUR STORE
           </h1>
         </div>
       </div>
@@ -161,8 +162,8 @@ const Footer = () => {
       {/* 4. Bottom Legal Bar */}
       <div className="bg-white text-black py-2">
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-2 text-[10px] font-mono uppercase font-bold tracking-widest">
-          <p>© {currentYear} Inc. All Rights Reserved.</p>
-          <p>Developer: Sahil Jadhav</p>
+          <p>© {currentYear} Your Store. All rights reserved.</p>
+          <p>Powered by Freebuff + Convex</p>
           <div className="flex gap-6">
             <Link to="/privacy" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Privacy</Link>
             <Link to="/terms" onClick={() => { if (typeof window !== 'undefined') window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }} className="hover:underline">Terms</Link>
